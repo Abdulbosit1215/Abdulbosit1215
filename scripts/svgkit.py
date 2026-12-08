@@ -1,7 +1,8 @@
-"""Builds the profile SVGs. All text is converted to outlines (Plus Jakarta Sans, JetBrains Mono)
-so the artwork looks identical on every machine.
+"""Builds the profile SVGs in the Dark COSMONOVA Architectural Flight Folio system.
 
-Elevated COSMONOVA Obsidian surface system with WCAG-AA contrast and subtle aerospace framing.
+Combines Abdulbosit's signature dark COSMONOVA obsidian palette with Space Grotesk display
+typography, sharp 3px engineering title-blocks, corner registration marks, and pitch-black
+optical aperture cutouts (zero rounded SaaS card stacks, zero eyebrows above headings).
 """
 import io
 import base64
@@ -18,18 +19,29 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "assets")
 
 FONT_FILES = {
+    "display": os.path.join(HERE, "fonts", "SpaceGrotesk.woff2"),
     "sans": os.path.join(HERE, "fonts", "PlusJakartaSans.woff2"),
     "mono": os.path.join(HERE, "fonts", "JetBrainsMono.woff2"),
 }
 BRAND = os.path.join(HERE, "..", "assets", "src", "cosmonova-mark.png")
 VS_MARK = os.path.join(HERE, "..", "assets", "src", "vibestudio-mark.svg")
 
-# Elevated COSMONOVA Obsidian Palette (crisp WCAG-AA contrast on dark surfaces)
-VOID, PANEL, RAISED, RAISED2 = "#070a0f", "#0d121a", "#131923", "#1a2230"
-LINE, LINE2 = "#232d3b", "#364458"
-INK, INK2, INK3, INK4 = "#f2f5f9", "#cbd5e1", "#94a3b8", "#74849a"
+# Dark COSMONOVA Architectural Palette (WCAG-AA verified)
+PAPER, PAPER2, RULE, BORDER = "#0b0f15", "#111722", "#222c3c", "#324054"
+INK, INK2, INK3 = "#f1f5f9", "#bfd0e2", "#8395ab"
+
+# Pitch-black optical aperture interior tokens (radar / space / Sentinel-2 / CAD)
+APERTURE, SPACE_PANEL, SPACE_LINE, SPACE_LINE2 = "#020306", "#090d14", "#1d2635", "#324054"
+SPACE_INK, SPACE_MUTE, SPACE_DIM = "#f3f6fa", "#b9c5d4", "#8395ab"
+
+# COSMONOVA Signal Palette
+SIGNAL = "#ef4d4d"        # VibeStudio pen / alert red
+COBALT = "#9cc3ff"        # COSMONOVA orbital glint blue
+EMERALD = "#3fb96b"       # Tier A / live nominal green
+TIER_A_DARK = "#3fb96b"
+AMBER = "#f0ad1c"         # Launch flame / hardware / dimensions amber
+AMBER_DARK = "#f0ad1c"
 GLINT = "#9cc3ff"
-REVIEW, TIER_A, DANGER = "#f0ad1c", "#3fb96b", "#ef5350"
 
 _cache = {}
 
@@ -39,7 +51,8 @@ def load(font, wght):
     if key not in _cache:
         tt = TTFont(FONT_FILES[font])
         tt.flavor = None
-        tt = instancer.instantiateVariableFont(tt, {"wght": wght}, inplace=False)
+        w = min(wght, 700) if font == "display" else wght
+        tt = instancer.instantiateVariableFont(tt, {"wght": w}, inplace=False)
         buf = io.BytesIO()
         tt.save(buf)
         data = buf.getvalue()
@@ -113,30 +126,33 @@ class Canvas:
             x += self.text(x, y, txt, size, fill, wght, font, track)
         return x
 
-    def pill(self, x, y, txt, col, bg="#111824", size=14, font="mono", anchor="start"):
+    def tag(self, x, y, txt, fg=INK, border=BORDER, bg="#0d131d", size=13, font="mono", anchor="start"):
         tw = self.width(txt, size, 600, font)
-        pad_x, h = 12, size + 12
+        pad_x, h = 10, size + 11
         pw = tw + pad_x * 2
         px = x if anchor == "start" else (x - pw if anchor == "end" else x - pw / 2)
-        py = y - h + 6
+        py = y - h + 5
         self.add(
-            f'<rect x="{px:.1f}" y="{py:.1f}" width="{pw:.1f}" height="{h:.1f}" rx="{h/2:.1f}" '
-            f'fill="{bg}" stroke="{col}" stroke-opacity=".45" stroke-width="1.2"/>'
+            f'<rect x="{px:.1f}" y="{py:.1f}" width="{pw:.1f}" height="{h:.1f}" rx="2" '
+            f'fill="{bg}" stroke="{border}" stroke-opacity=".75" stroke-width="1.2"/>'
         )
-        self.text(px + pw / 2, py + h * 0.70, txt, size, col, 600, font, anchor="middle")
+        self.text(px + pw / 2, py + h * 0.72, txt, size, fg, 600, font, anchor="middle")
         return pw
 
     def keycap(self, x, y, s, letter, kind):
         if kind == "C":
-            self.add(
-                f'<rect x="{x}" y="{y}" width="{s}" height="{s}" rx="{s*0.24:.1f}" fill="{RAISED}" stroke="{INK3}" stroke-width="1.6"/>'
-            )
+            self.add(f'<rect x="{x}" y="{y}" width="{s}" height="{s}" rx="2" fill="{PAPER2}" stroke="{INK3}" stroke-width="1.5"/>')
             col = INK2
         else:
-            col = TIER_A if kind == "A" else REVIEW
-            self.add(f'<rect x="{x}" y="{y}" width="{s}" height="{s}" rx="{s*0.24:.1f}" fill="{col}"/>')
-            col = "#070a0f"
-        self.text(x + s / 2, y + s * 0.74, letter, s * 0.62, col, 800, "sans", anchor="middle")
+            col = EMERALD if kind == "A" else AMBER
+            self.add(f'<rect x="{x}" y="{y}" width="{s}" height="{s}" rx="2" fill="{col}"/>')
+            col = "#06080c"
+        self.text(x + s / 2, y + s * 0.74, letter, s * 0.62, col, 700, "display", anchor="middle")
+
+    def reg_marks(self, m=15, sz=4.5, col="#3b4b63"):
+        pts = [(m, m), (self.w - m, m), (m, self.h - m), (self.w - m, self.h - m)]
+        d = "".join(f"M{x-sz} {y}H{x+sz}M{x} {y-sz}V{y+sz}" for x, y in pts)
+        self.add(f'<path d="{d}" stroke="{col}" stroke-width="1.1"/>')
 
     def save(self, name, style="", title="", desc=""):
         svg = (
@@ -150,35 +166,22 @@ class Canvas:
         print(name, round(len(svg) / 1024), "KB")
 
 
-def frame(c, rx=16, grid=False, accent=GLINT):
-    """Unified refined obsidian panel with subtle top specular rim & optional engineering dot-grid."""
-    c.add_def(
-        '<linearGradient id="bg_plate" x1="0" y1="0" x2="1" y2="1">'
-        '<stop offset="0%" stop-color="#070a10"/>'
-        '<stop offset="55%" stop-color="#0b1018"/>'
-        '<stop offset="100%" stop-color="#0e1520"/>'
-        "</linearGradient>"
-    )
-    c.add_def(
-        f'<linearGradient id="rim_top" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0%" stop-color="{accent}" stop-opacity="0"/>'
-        f'<stop offset="50%" stop-color="{accent}" stop-opacity=".28"/>'
-        f'<stop offset="100%" stop-color="{accent}" stop-opacity="0"/>'
-        "</linearGradient>"
-    )
-    c.add_def(f'<clipPath id="outer_clip"><rect width="{c.w}" height="{c.h}" rx="{rx}"/></clipPath>')
-    c.add(f'<g clip-path="url(#outer_clip)">')
-    c.add(f'<rect width="{c.w}" height="{c.h}" fill="url(#bg_plate)"/>')
+def sheet(c, rx=3, grid=False, marks=True):
+    """Dark COSMONOVA architectural drafting plate — sharp 3px frame, fine technical grid, zero rounded SaaS fluff."""
+    c.add_def(f'<clipPath id="sheet_clip"><rect width="{c.w}" height="{c.h}" rx="{rx}"/></clipPath>')
+    c.add('<g clip-path="url(#sheet_clip)">')
+    c.add(f'<rect width="{c.w}" height="{c.h}" fill="{PAPER}"/>')
     if grid:
         c.add_def(
-            '<pattern id="dot_grid" width="28" height="28" patternUnits="userSpaceOnUse">'
-            '<circle cx="14" cy="14" r="1" fill="#273447" fill-opacity=".55"/>'
+            '<pattern id="draft_grid" width="32" height="32" patternUnits="userSpaceOnUse">'
+            f'<path d="M 32 0 L 0 0 0 32" fill="none" stroke="{RULE}" stroke-opacity=".42" stroke-width="0.75"/>'
             "</pattern>"
         )
-        c.add(f'<rect width="{c.w}" height="{c.h}" fill="url(#dot_grid)"/>')
-    c.add(f'<rect x="{rx}" y="0.5" width="{c.w - 2*rx}" height="1.5" fill="url(#rim_top)"/>')
+        c.add(f'<rect width="{c.w}" height="{c.h}" fill="url(#draft_grid)"/>')
     c.add("</g>")
-    c.add(f'<rect x=".75" y=".75" width="{c.w-1.5}" height="{c.h-1.5}" rx="{rx}" fill="none" stroke="{LINE}" stroke-width="1.5"/>')
+    if marks:
+        c.reg_marks(m=15, sz=4.5, col="#3b4b63")
+    c.add(f'<rect x="1" y="1" width="{c.w-2}" height="{c.h-2}" rx="{rx}" fill="none" stroke="{BORDER}" stroke-width="1.8"/>')
 
 
 def hexc(r, g, b):
