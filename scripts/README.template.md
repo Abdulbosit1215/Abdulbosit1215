@@ -20,37 +20,49 @@ I'm Abdulbosit, from Uzbekistan. I like cars, rockets and anything that looks li
 
 <details>
 <summary><b>Stage 1 — Ignite engines</b> (Pad 1, Uzbekistan)</summary>
-<br />
-<img src="./assets/launch-1.svg" alt="Stage 1: a rocket lifts off from Pad 1 in Uzbekistan." width="100%" />
+
+<p align="center">
+  <img src="./assets/launch-1.svg" alt="Stage 1: a rocket lifts off from Pad 1 in Uzbekistan." width="100%" />
+</p>
 
 <details>
 <summary><b>Stage 2 — Separate the booster</b> (MECO / SECO at 68 km)</summary>
-<br />
-<img src="./assets/launch-2.svg" alt="Stage 2: the booster separates and the upper stage flies on." width="100%" />
+
+<p align="center">
+  <img src="./assets/launch-2.svg" alt="Stage 2: the booster separates and the upper stage flies on." width="100%" />
+</p>
 
 <details>
 <summary><b>Stage 3 — Deploy the CubeSat</b> (520 km sun-synchronous orbit)</summary>
-<br />
-<img src="./assets/launch-3.svg" alt="Stage 3: the fairing opens and the 3U CubeSat unfolds its solar wings." width="100%" />
+
+<p align="center">
+  <img src="./assets/launch-3.svg" alt="Stage 3: the fairing opens and the 3U CubeSat unfolds its solar wings." width="100%" />
+</p>
 
 **Stage 4 — Aim the nadir camera.** Pick a real New Tashkent site to acquire first light:
 
 <details>
 <summary><b>Target A — CHG-0012</b> (New Stadium · 2.17 ha · 41.3249° N, 69.4292° E)</summary>
-<br />
-<img src="./assets/launch-4-stadium.svg" alt="First light over CHG-0012 in New Tashkent, revealing a stadium built between 2023 and 2025." width="100%" />
+
+<p align="center">
+  <img src="./assets/launch-4-stadium.svg" alt="First light over CHG-0012 in New Tashkent, revealing a stadium built between 2023 and 2025." width="100%" />
+</p>
 </details>
 
 <details>
 <summary><b>Target B — CHG-0009</b> (Sports Complex · 4.57 ha · 41.3246° N, 69.4090° E)</summary>
-<br />
-<img src="./assets/launch-4-complex.svg" alt="First light over CHG-0009 in New Tashkent, revealing a multi-hall sports complex built between 2023 and 2025." width="100%" />
+
+<p align="center">
+  <img src="./assets/launch-4-complex.svg" alt="First light over CHG-0009 in New Tashkent, revealing a multi-hall sports complex built between 2023 and 2025." width="100%" />
+</p>
 </details>
 
 <details>
 <summary><b>Target C — CHG-0003</b> (Urban Block · 4.17 ha · 41.3220° N, 69.4225° E)</summary>
-<br />
-<img src="./assets/launch-4-block.svg" alt="First light over CHG-0003 in New Tashkent, revealing a new building block built between 2023 and 2025." width="100%" />
+
+<p align="center">
+  <img src="./assets/launch-4-block.svg" alt="First light over CHG-0003 in New Tashkent, revealing a new building block built between 2023 and 2025." width="100%" />
+</p>
 </details>
 
 </details>
@@ -77,8 +89,10 @@ With team COSMONOVA I built a review queue for Uzspace Challenge 2. It compares 
 
 <details>
 <summary><b>How good is it?</b> — validation numbers and caveats</summary>
-<br />
-<a href="https://github.com/Abdulbosit1215/cosmonova-construction-review"><img src="./assets/card-review-queue.svg" alt="1,985 sites in tiers A 597, B 577, C 811. 14 of the top 20 were construction. 0 false positives and 3 missed in a 26-point check." width="100%" /></a>
+
+<p align="center">
+  <a href="https://github.com/Abdulbosit1215/cosmonova-construction-review"><img src="./assets/card-review-queue.svg" alt="1,985 sites in tiers A 597, B 577, C 811. 14 of the top 20 were construction. 0 false positives and 3 missed in a 26-point check." width="100%" /></a>
+</p>
 
 The detection models are pretrained, not trained by us. Thresholds were tuned on 8 development points and only reported on 26 others. [Read the code](https://github.com/Abdulbosit1215/cosmonova-construction-review).
 </details>
@@ -92,16 +106,16 @@ Telling an AI agent "the button, no, the other one, a bit lower" wastes everyone
 </p>
 
 <details>
-<summary><b>Inspect the MCP loop</b> — see the live architecture and exact payload your agent gets</summary>
+<summary><b>Inspect the MCP loop</b> — live architecture and exact payload your agent gets</summary>
 <br />
 
 ```mermaid
 flowchart LR
-    U["You on the live site\n(draw box / trim timeline)"] -->|WebSocket| S["VibeStudio Local Server\n(127.0.0.1:4177)"]
-    S -->|annotated PNG + selector + diffs| M["MCP Bridge\n(10 stdio tools)"]
-    M -->|vibestudio_get_feedback_detail| A["Coding Agent\n(Claude Code / Codex / Cursor / Antigravity)"]
+    U["You on the live site<br/>draw box · trim timeline"] -->|WebSocket| S["VibeStudio Server<br/>127.0.0.1:4177"]
+    S -->|PNG + selector + diff| M["MCP Bridge<br/>10 stdio tools"]
+    M -->|get_feedback_detail| A["Coding Agent<br/>Claude · Codex · Cursor · Antigravity"]
     A -->|patch code + resolve| S
-    S -.->|live highlight & hot reload| U
+    S -.->|live highlight + reload| U
 ```
 
 ```json
@@ -156,10 +170,10 @@ With my team I built a Shell Eco-marathon car with a carbon-fibre shell, where e
 
 ```mermaid
 flowchart TB
-    EPS["EPS + 2x2 Deployable Solar Wings\n(7.4V bus · MPPT)"] --> OBC["OBC Flight Computer\n(F Prime C++ / RTOS)"]
-    OBC <--> ADCS["ADCS\n(Reaction wheels + Magnetorquers)"]
-    OBC <--> CAM["Nadir Earth Imager\n(1U Optical Payload)"]
-    OBC <--> COM["UHF / S-Band Transceiver\n(Downlink to Tashkent)"]
+    EPS["EPS + 2x2 Solar Wings<br/>7.4V bus · MPPT"] --> OBC["OBC Flight Computer<br/>F Prime C++ · RTOS"]
+    OBC <--> ADCS["ADCS<br/>Reaction wheels · Magnetorquers"]
+    OBC <--> CAM["Nadir Earth Imager<br/>1U Optical Payload"]
+    OBC <--> COM["UHF / S-Band Radio<br/>Downlink to Tashkent"]
 ```
 
 | Subsystem | Reference baseline | Notes |
@@ -171,10 +185,18 @@ flowchart TB
 
 </details>
 
-## Telemetry & Signal
+## Live telemetry
+
+These charts pull live data directly from GitHub — always up to date automatically, with zero manual rebuilds.
 
 <p align="center">
-  <img src="./assets/telemetry.svg" alt="Live GitHub numbers: public repositories, contributions in the last year, 16-week contribution pulse, followers, days since first commit, and languages." width="100%" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Abdulbosit1215&theme=github_dark" alt="Live 12-month GitHub contribution curve and profile summary" width="100%" />
+</p>
+
+<p align="center"><img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=Abdulbosit1215&theme=github_dark&utcOffset=5" alt="Live commits by hour in Tashkent UTC+5" width="48.5%" />&nbsp;&nbsp;<img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=Abdulbosit1215&theme=github_dark" alt="Live top languages by commit donut chart" width="48.5%" /></p>
+
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=Abdulbosit1215&disable_animations=true&background=0b1018&border=232d3b&stroke=232d3b&ring=9cc3ff&fire=f0ad1c&currStreakNum=f2f5f9&sideNums=f2f5f9&currStreakLabel=9cc3ff&sideLabels=cbd5e1&dates=94a3b8&border_radius=12&card_width=700" alt="Live GitHub contribution streak and total contributions" width="100%" />
 </p>
 
 <details>
