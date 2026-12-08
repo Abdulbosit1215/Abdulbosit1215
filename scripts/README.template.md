@@ -6,7 +6,7 @@
 
 I'm Abdulbosit, from Uzbekistan. I like cars, rockets and anything that looks like the future, so I build in three directions at once. The radar above is the honest map: solid dots are running, dashed ones are where I'm headed.
 
-<p align="center"><a href="#orbit"><img src="./assets/tile-orbit.svg" alt="Orbit: a satellite scan reveals new construction." width="32.6%" /></a>&nbsp;<a href="#agents"><img src="./assets/tile-agents.svg" alt="Agents: a red box drawn on a page is sent to an AI agent." width="32.6%" /></a>&nbsp;<a href="#machines"><img src="./assets/tile-machines.svg" alt="Machines: a toolhead traces an eco-marathon car shell." width="32.6%" /></a></p>
+<p align="center"><a href="#orbit"><img src="./assets/tile-orbit.svg" alt="Orbit: a satellite scan reveals new construction." width="32%" /></a>&nbsp;&nbsp;<a href="#agents"><img src="./assets/tile-agents.svg" alt="Agents: a red box drawn on a page is sent to an AI agent." width="32%" /></a>&nbsp;&nbsp;<a href="#machines"><img src="./assets/tile-machines.svg" alt="Machines: a toolhead traces an eco-marathon car shell." width="32%" /></a></p>
 
 <p align="center">
   <img src="./assets/flight-plan.svg" alt="Flight plan. Flown: first repositories in 2022, computer vision, a carbon-fibre Shell Eco-marathon car shell, and now team lead at COSMONOVA building VibeStudio. Planned: VibeStudio v1, a hardware company, and a CubeSat from Uzbekistan." width="100%" />
@@ -15,30 +15,44 @@ I'm Abdulbosit, from Uzbekistan. I like cars, rockets and anything that looks li
 ## Play: launch a CubeSat
 
 <p align="center">
-  <img src="./assets/launch-console.svg" alt="Launch console. Four stages: liftoff, stage separation, deploy the CubeSat, first light." width="100%" />
+  <img src="./assets/launch-console.svg" alt="Launch console. Four stages: liftoff, stage separation, deploy the CubeSat, and choose among three live New Tashkent imaging targets." width="100%" />
 </p>
 
 <details>
-<summary><b>Ignite engines</b>, stage 1 of 4</summary>
+<summary><b>Stage 1 — Ignite engines</b> (Pad 1, Uzbekistan)</summary>
 <br />
-<img src="./assets/launch-1.svg" alt="Stage 1: a rocket lifts off from a pad in Uzbekistan." width="100%" />
+<img src="./assets/launch-1.svg" alt="Stage 1: a rocket lifts off from Pad 1 in Uzbekistan." width="100%" />
 
 <details>
-<summary><b>Separate the booster</b>, stage 2 of 4</summary>
+<summary><b>Stage 2 — Separate the booster</b> (MECO / SECO at 68 km)</summary>
 <br />
 <img src="./assets/launch-2.svg" alt="Stage 2: the booster separates and the upper stage flies on." width="100%" />
 
 <details>
-<summary><b>Deploy the CubeSat</b>, stage 3 of 4</summary>
+<summary><b>Stage 3 — Deploy the CubeSat</b> (520 km sun-synchronous orbit)</summary>
 <br />
-<img src="./assets/launch-3.svg" alt="Stage 3: the fairing opens and the CubeSat unfolds its solar wings." width="100%" />
+<img src="./assets/launch-3.svg" alt="Stage 3: the fairing opens and the 3U CubeSat unfolds its solar wings." width="100%" />
+
+**Stage 4 — Aim the nadir camera.** Pick a real New Tashkent site to acquire first light:
 
 <details>
-<summary><b>Take the first picture</b>, stage 4 of 4</summary>
+<summary><b>Target A — CHG-0012</b> (New Stadium · 2.17 ha · 41.3249° N, 69.4292° E)</summary>
 <br />
-<img src="./assets/launch-4.svg" alt="Stage 4: first light over New Tashkent, revealing a stadium built between 2023 and 2025." width="100%" />
-
+<img src="./assets/launch-4-stadium.svg" alt="First light over CHG-0012 in New Tashkent, revealing a stadium built between 2023 and 2025." width="100%" />
 </details>
+
+<details>
+<summary><b>Target B — CHG-0009</b> (Sports Complex · 4.57 ha · 41.3246° N, 69.4090° E)</summary>
+<br />
+<img src="./assets/launch-4-complex.svg" alt="First light over CHG-0009 in New Tashkent, revealing a multi-hall sports complex built between 2023 and 2025." width="100%" />
+</details>
+
+<details>
+<summary><b>Target C — CHG-0003</b> (Urban Block · 4.17 ha · 41.3220° N, 69.4225° E)</summary>
+<br />
+<img src="./assets/launch-4-block.svg" alt="First light over CHG-0003 in New Tashkent, revealing a new building block built between 2023 and 2025." width="100%" />
+</details>
+
 </details>
 </details>
 </details>
@@ -52,7 +66,7 @@ With team COSMONOVA I built a review queue for Uzspace Challenge 2. It compares 
 </p>
 
 <details>
-<summary><b>Open the live map</b>: zoom in and click any of the 12 sites</summary>
+<summary><b>Open the live map</b> — zoom, pan, and click any of the top 12 Tier A sites</summary>
 <br />
 
 ```geojson
@@ -62,7 +76,7 @@ With team COSMONOVA I built a review queue for Uzspace Challenge 2. It compares 
 </details>
 
 <details>
-<summary><b>How good is it?</b> The honest numbers</summary>
+<summary><b>How good is it?</b> — validation numbers and caveats</summary>
 <br />
 <a href="https://github.com/Abdulbosit1215/cosmonova-construction-review"><img src="./assets/card-review-queue.svg" alt="1,985 sites in tiers A 597, B 577, C 811. 14 of the top 20 were construction. 0 false positives and 3 missed in a 26-point check." width="100%" /></a>
 
@@ -77,18 +91,45 @@ Telling an AI agent "the button, no, the other one, a bit lower" wastes everyone
   <a href="https://github.com/Abdulbosit1215/VibeStudio"><img src="./assets/card-vibestudio.svg" alt="VibeStudio: a red pen box on a page, then the screenshot, selector and styles the agent receives." width="100%" /></a>
 </p>
 
+<details>
+<summary><b>Inspect the MCP loop</b> — see the live architecture and exact payload your agent gets</summary>
+<br />
+
+```mermaid
+flowchart LR
+    U["You on the live site\n(draw box / trim timeline)"] -->|WebSocket| S["VibeStudio Local Server\n(127.0.0.1:4177)"]
+    S -->|annotated PNG + selector + diffs| M["MCP Bridge\n(10 stdio tools)"]
+    M -->|vibestudio_get_feedback_detail| A["Coding Agent\n(Claude Code / Codex / Cursor / Antigravity)"]
+    A -->|patch code + resolve| S
+    S -.->|live highlight & hot reload| U
+```
+
+```json
+{
+  "tool": "vibestudio_get_feedback_detail",
+  "target": {
+    "selector": ".hero > .cta-primary",
+    "computed": { "padding": "12px 20px", "borderRadius": "10px", "fontSize": "15px" }
+  },
+  "annotation": "Pin #1 — tighten vertical rhythm and raise contrast on hover",
+  "attachment": ".vibestudio/feedback/pin-01-annotated.png"
+}
+```
+
+</details>
+
 ## Machines
 
-With my team I built a Shell Eco-marathon car with a carbon-fibre shell, where every gram and every bit of drag shows up in the result. I'm also building my own CNC machine and 3D-printing tools, and I work with ESP32 boards and KiCad.
+With my team I built a Shell Eco-marathon car with a carbon-fibre shell, where every gram and every bit of drag shows up in the result. I'm also building my own CNC machine (`MyCNC`) and 3D-printing tools (`PRINTCHI`, `Smart Spool`), and I work with ESP32 boards and KiCad.
 
 <details>
-<summary><b>What I'm studying</b>: forks I read to learn how real systems are built</summary>
+<summary><b>What I'm studying</b> — forks I read to learn how real systems are built</summary>
 <br />
 
 | Repository | What it is |
 | :-- | :-- |
 | [PANO-3U-QBST](https://github.com/Abdulbosit1215/PANO-3U-QBST) | An open-source 3U CubeSat: drawings, STEP files, KiCad boards and docs |
-| [fprime-](https://github.com/Abdulbosit1215/fprime-) | F Prime, a flight software and embedded systems framework |
+| [fprime-](https://github.com/Abdulbosit1215/fprime-) | F Prime, NASA JPL's flight software and embedded systems framework |
 | [linobot2](https://github.com/Abdulbosit1215/linobot2) | Autonomous mobile robots with 2WD, 4WD and Mecanum drive |
 | [main-gate-alpr](https://github.com/Abdulbosit1215/main-gate-alpr) | Licence-plate recognition with fine-tuned YOLOv8, OCR and a Hikvision camera |
 | [ultralytics](https://github.com/Abdulbosit1215/ultralytics) | YOLO detection, segmentation, pose estimation and tracking |
@@ -96,11 +137,11 @@ With my team I built a Shell Eco-marathon car with a carbon-fibre shell, where e
 </details>
 
 <p align="center">
-  <img src="./assets/cubesat.svg" alt="Next stop: orbit. An isometric drawing of a 3U CubeSat, 10 by 10 by 34 centimetres, with solar wings that unfold." width="100%" />
+  <img src="./assets/cubesat.svg" alt="Next stop: orbit. An isometric drawing of a 3U CubeSat, 10 by 10 by 34 centimetres, with solar wings that unfold and a nadir camera." width="100%" />
 </p>
 
 <details>
-<summary><b>Open the 3D model</b>: drag to rotate, scroll to zoom</summary>
+<summary><b>Open the interactive 3D model</b> — drag to rotate, scroll to zoom</summary>
 <br />
 
 ```stl
@@ -109,8 +150,31 @@ With my team I built a Shell Eco-marathon car with a carbon-fibre shell, where e
 
 </details>
 
+<details>
+<summary><b>Inspect the 3U subsystem bus</b> — flight software &amp; hardware stack I'm studying</summary>
+<br />
+
+```mermaid
+flowchart TB
+    EPS["EPS + 2x2 Deployable Solar Wings\n(7.4V bus · MPPT)"] --> OBC["OBC Flight Computer\n(F Prime C++ / RTOS)"]
+    OBC <--> ADCS["ADCS\n(Reaction wheels + Magnetorquers)"]
+    OBC <--> CAM["Nadir Earth Imager\n(1U Optical Payload)"]
+    OBC <--> COM["UHF / S-Band Transceiver\n(Downlink to Tashkent)"]
+```
+
+| Subsystem | Reference baseline | Notes |
+| :-- | :-- | :-- |
+| **Structure** | 3U (`100 × 100 × 340.5 mm`, <= 4 kg) | CNC-machined aluminium rails + shear panels |
+| **Flight software** | NASA JPL `F Prime` | Component-based C++ telemetry & command bus |
+| **Payload** | Nadir RGB/multispectral camera | Ground-sample target inspired by Sentinel-2 workflows |
+| **Ground link** | Tashkent sector (`41.2995° N, 69.2401° E`) | Automated pass tracking & imagery ingest |
+
+</details>
+
+## Telemetry & Signal
+
 <p align="center">
-  <img src="./assets/telemetry.svg" alt="Live GitHub numbers: public repositories, contributions in the last year, followers, days since my first commit, and languages." width="100%" />
+  <img src="./assets/telemetry.svg" alt="Live GitHub numbers: public repositories, contributions in the last year, 16-week contribution pulse, followers, days since first commit, and languages." width="100%" />
 </p>
 
 <details>
@@ -121,11 +185,23 @@ With my team I built a Shell Eco-marathon car with a carbon-fibre shell, where e
 | :-- | :-- |
 | **Imagery and models** | Sentinel-2, PyTorch, YOLO, GeoPackage and GeoJSON, DuckDB |
 | **Web** | TypeScript, React, Vite, Tailwind, Leaflet, FastAPI |
-| **Agents** | MCP, Claude Code, Codex, Cursor |
-| **Machines** | ESP32, KiCad, Fusion 360, carbon fibre |
+| **Agents** | MCP, Antigravity, Claude Code, Codex, Cursor |
+| **Machines** | ESP32, KiCad, Fusion 360, CNC, carbon fibre |
 | **Shipping** | Docker, FFmpeg, PowerShell |
 
 </details>
+
+<p align="center">
+  <img src="./assets/signal-console.svg" alt="Open frequency ground station signal console." width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/Abdulbosit1215/Abdulbosit1215/issues/new?title=Ping%3A+Hello+from+GitHub&body=Hi+Abdulbosit!+Saw+your+profile+and+wanted+to+say+hello.%0A%0A-%20Who+I+am:%0A-%20What+caught+my+eye:"><b>[ Send a hello ping ]</b></a>
+  &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+  <a href="https://github.com/Abdulbosit1215/Abdulbosit1215/issues/new?title=Target%3A+Suggest+a+satellite+or+VibeStudio+idea&body=Coordinates+or+idea:%0A%0AWhy+it+is+interesting:"><b>[ Suggest a target ]</b></a>
+  &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+  <a href="https://github.com/Abdulbosit1215/Abdulbosit1215/issues/new?title=Collab%3A+Hardware+%2F+Orbit+%2F+AI+build&body=Project+or+topic:%0A%0AHow+we+could+build+together:"><b>[ Propose a collab ]</b></a>
+</p>
 
 <p align="center">
   <a href="https://x.com/Abdulbosit1215">X @Abdulbosit1215</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/Abdulbosit1215?tab=repositories">All repositories</a>
