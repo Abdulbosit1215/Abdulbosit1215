@@ -17,7 +17,7 @@ I'm Abdulbosit, from Uzbekistan. I like cars, rockets and anything that looks li
 With team COSMONOVA I built a review queue for Uzspace Challenge 2. It compares Sentinel-2 imagery of New Tashkent from 2023 and 2025 and ranks every physical change a planner may need to check.
 
 <p align="center">
-  <img src="./assets/site-map.svg" alt="Map of the top 12 review sites in New Tashkent, all tier A." width="100%" />
+  <img src="./assets/site-swipes.svg" alt="Four real Sentinel-2 crops swiping between 2023 and 2025, with new construction outlined in red." width="100%" />
 </p>
 
 <details>

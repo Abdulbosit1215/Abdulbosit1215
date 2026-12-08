@@ -6,7 +6,7 @@
 
 I'm Abdulbosit, from Uzbekistan. I like cars, rockets and anything that looks like the future, so I build in three directions at once. The radar above is the honest map: solid dots are running, dashed ones are where I'm headed.
 
-<p align="center"><a href="#orbit"><img src="./assets/tile-orbit.svg?v=e16cb8f3" alt="Orbit: a satellite scan reveals new construction." width="32.6%" /></a>&nbsp;<a href="#agents"><img src="./assets/tile-agents.svg?v=433f903a" alt="Agents: a red box drawn on a page is sent to an AI agent." width="32.6%" /></a>&nbsp;<a href="#machines"><img src="./assets/tile-machines.svg?v=e04a92ab" alt="Machines: a toolhead traces an eco-marathon car shell." width="32.6%" /></a></p>
+<p align="center"><a href="#orbit"><img src="./assets/tile-orbit.svg?v=e16cb8f3" alt="Orbit: a satellite scan reveals new construction." width="32.6%" /></a>&nbsp;<a href="#agents"><img src="./assets/tile-agents.svg?v=433f903a" alt="Agents: a red box drawn on a page is sent to an AI agent." width="32.6%" /></a>&nbsp;<a href="#machines"><img src="./assets/tile-machines.svg?v=d0709042" alt="Machines: a toolhead traces an eco-marathon car shell." width="32.6%" /></a></p>
 
 <p align="center">
   <img src="./assets/flight-plan.svg?v=227bdbc9" alt="Flight plan. Flown: first repositories in 2022, computer vision, a carbon-fibre Shell Eco-marathon car shell, and now team lead at COSMONOVA building VibeStudio. Planned: VibeStudio v1, a hardware company, and a CubeSat from Uzbekistan." width="100%" />
@@ -17,7 +17,7 @@ I'm Abdulbosit, from Uzbekistan. I like cars, rockets and anything that looks li
 With team COSMONOVA I built a review queue for Uzspace Challenge 2. It compares Sentinel-2 imagery of New Tashkent from 2023 and 2025 and ranks every physical change a planner may need to check.
 
 <p align="center">
-  <img src="./assets/site-map.svg?v=5d33d1d0" alt="Map of the top 12 review sites in New Tashkent, all tier A." width="100%" />
+  <img src="./assets/site-swipes.svg?v=da1389fb" alt="Four real Sentinel-2 crops swiping between 2023 and 2025, with new construction outlined in red." width="100%" />
 </p>
 
 <details>
@@ -65,7 +65,7 @@ With my team I built a Shell Eco-marathon car with a carbon-fibre shell, where e
 </details>
 
 <p align="center">
-  <img src="./assets/cubesat.svg?v=bde06067" alt="Next stop: orbit. An isometric drawing of a 3U CubeSat, 10 by 10 by 34 centimetres, with solar wings that unfold." width="100%" />
+  <img src="./assets/cubesat.svg?v=da0c9c08" alt="Next stop: orbit. An isometric drawing of a 3U CubeSat, 10 by 10 by 34 centimetres, with solar wings that unfold." width="100%" />
 </p>
 
 <details>

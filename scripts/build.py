@@ -351,6 +351,7 @@ def tile_machines():
         layers.append(f'<path class="ly l{i}" d="{shell}" transform="translate(0 {off*0}) scale(1)" pathLength="1" fill="none" '
                       f'stroke="{MACHINE if i == 0 else INK3}" stroke-opacity="{1 if i == 0 else .5}" stroke-width="{3 if i == 0 else 1.5}" '
                       f'stroke-linejoin="round" style="transform-origin:300px 280px;transform:scale({1 - off/200:.3f})"/>')
+    c.add(f'<path d="{shell}" fill="{PANEL}" stroke="{LINE2}" stroke-width="2"/>')
     c.add("".join(layers[::-1]))
     c.add(f'<path class="win" d="M250 150C300 132 360 132 410 148L396 176C350 166 300 166 262 178Z" fill="{RAISED2}" stroke="{INK3}" stroke-width="1.5"/>')
     for wx in (150, 450):
@@ -363,8 +364,8 @@ def tile_machines():
     css = (".ly{stroke-dasharray:1;stroke-dashoffset:1;animation:ly 8s -5.2s infinite linear}"
            "@keyframes ly{0%{stroke-dashoffset:1;opacity:1}60%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}"
            ".l1{animation-delay:-4.95s}.l2{animation-delay:-4.7s}"
-           ".win,.wheel{opacity:0;animation:fadein 8s -5.2s infinite}@keyframes fadein{0%,58%{opacity:0}66%,92%{opacity:1}100%{opacity:0}}"
-           "@media (prefers-reduced-motion:reduce){.ly{animation:none;stroke-dashoffset:0}.win,.wheel{animation:none;opacity:1}}")
+           
+           "@media (prefers-reduced-motion:reduce){.ly{animation:none;stroke-dashoffset:0}}")
     c.save("tile-machines.svg", css, "Machines", "A toolhead traces the side profile of an eco-marathon car shell, then the windscreen and wheels appear.")
 
 
@@ -509,6 +510,43 @@ def site_map():
            "Map of the 12 highest-priority construction change sites in New Tashkent, all tier A, each pinging in rank order.")
 
 
+# ───────────────────────────── real before/after crops ─────────────────────────────
+SITES = [("CHG-0012", "2.57 ha"), ("CHG-0010", "3.80 ha"), ("CHG-0009", "4.85 ha"), ("CHG-0003", "13.03 ha")]
+
+def site_swipes():
+    W, H = 1280, 530
+    c = Canvas(W, H, "sites"); frame(c)
+    c.text(56, 64, "Built between August 2023 and August 2025", 26, INK, 700)
+    c.text(56, 94, "Real Sentinel-2 crops of sites the pipeline flagged. The red line is the outline it drew.", 18, INK3, 500)
+    T, S, css = 9, 280, []
+    for i, (sid, area) in enumerate(SITES):
+        x, y = 56 + i * (S + 16), 120
+        b = img_uri_jpg(os.path.join(ROOT, "assets", "src", "sites", f"{sid}-2023.jpg"))
+        a = img_uri_jpg(os.path.join(ROOT, "assets", "src", "sites", f"{sid}-2025.jpg"))
+        c.add(f'<clipPath id="k{i}"><rect width="{S}" height="{S}" rx="10"/></clipPath>')
+        c.add(f'<g transform="translate({x} {y})"><g clip-path="url(#k{i})">'
+              f'<image href="{b}" width="{S}" height="{S}"/>'
+              f'<g class="a{i}"><image href="{a}" width="{S}" height="{S}"/></g></g>'
+              f'<g class="d{i}"><rect x="-1" width="2" height="{S}" fill="{INK}"/></g>'
+              f'<rect x=".5" y=".5" width="{S-1}" height="{S-1}" rx="10" fill="none" stroke="{LINE2}"/></g>')
+        dl = -5 + i * 0.5
+        css.append(f".a{i}{{animation:sw{i} {T}s {dl:.1f}s infinite cubic-bezier(.45,0,.55,1)}}"
+                   f".d{i}{{animation:dv{i} {T}s {dl:.1f}s infinite cubic-bezier(.45,0,.55,1)}}"
+                   f"@keyframes sw{i}{{0%,22%{{clip-path:inset(0 0 0 0)}}48%,68%{{clip-path:inset(0 0 0 100%)}}94%,100%{{clip-path:inset(0 0 0 0)}}}}"
+                   f"@keyframes dv{i}{{0%,22%{{transform:translateX(0);opacity:0}}24%{{opacity:1}}48%,68%{{transform:translateX({S}px);opacity:1}}"
+                   f"70%{{opacity:1}}94%{{transform:translateX(0);opacity:1}}100%{{transform:translateX(0);opacity:0}}}}")
+        c.text(x, y + S + 30, "2023", 14, INK3, 500, "mono")
+        c.text(x + S, y + S + 30, "2025", 14, INK2, 500, "mono", anchor="end")
+        c.runs(x, y + S + 60, [(sid, INK, "mono", 500), (f"   {area}", INK3, "sans", 500)], 16)
+    c.text(56, H - 30, "Contains modified Copernicus Sentinel data, 2023 to 2025.", 15, INK4, 500)
+    css.append("@media (prefers-reduced-motion:reduce){*{animation:none!important}}")
+    c.save("site-swipes.svg", "".join(css), "Built between August 2023 and August 2025",
+           "Four real Sentinel-2 crops that swipe between 2023 and 2025, showing new construction outlined in red.")
+
+def img_uri_jpg(path):
+    return "data:image/jpeg;base64," + base64.b64encode(open(path, "rb").read()).decode()
+
+
 # ───────────────────────────── CubeSat blueprint ─────────────────────────────
 def cubesat_blueprint():
     W, H = 1280, 560
@@ -523,7 +561,7 @@ def cubesat_blueprint():
     c.text(56, 360, "1U = 10 cm cube. Three of them stacked.", 18, INK3, 500)
     c.text(56, 388, "Open the 3D model below to rotate it.", 18, INK3, 500)
 
-    s, cx, cy = 0.92, 900, 420
+    s, cx, cy = 0.82, 905, 446
     def iso(x, y, z): return (cx + (x - y) * 0.866 * s, cy + (x + y) * 0.5 * s - z * s)
     def poly(ptsl): return "M" + "L".join(f"{iso(*q)[0]:.1f} {iso(*q)[1]:.1f}" for q in ptsl) + "Z"
     def wing(sx):
@@ -587,5 +625,5 @@ if __name__ == "__main__":
     st = stats()
     print("stats:", {k: v for k, v in st.items() if k != "langs"}, [(n, round(f, 3)) for n, f, _ in st["langs"]])
     hero(st); flight(); tile_orbit(); tile_agents(); tile_machines(); telemetry(st)
-    cards.card_queue(); cards.card_vibe(); site_map(); cubesat_blueprint()
+    cards.card_queue(); cards.card_vibe(); site_swipes(); cubesat_blueprint()
     readme()
