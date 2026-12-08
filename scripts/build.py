@@ -13,6 +13,7 @@ import urllib.request
 
 from svgkit import *          # Canvas, frame, palette, OUT, HERE
 import cards
+import launch
 
 USER = "Abdulbosit1215"
 TODAY = dt.date.today()
@@ -625,5 +626,5 @@ if __name__ == "__main__":
     st = stats()
     print("stats:", {k: v for k, v in st.items() if k != "langs"}, [(n, round(f, 3)) for n, f, _ in st["langs"]])
     hero(st); flight(); tile_orbit(); tile_agents(); tile_machines(); telemetry(st)
-    cards.card_queue(); cards.card_vibe(); site_swipes(); cubesat_blueprint()
+    cards.card_queue(); cards.card_vibe(); site_swipes(); cubesat_blueprint(); launch.build()
     readme()

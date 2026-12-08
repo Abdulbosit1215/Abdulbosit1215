@@ -12,6 +12,37 @@ I'm Abdulbosit, from Uzbekistan. I like cars, rockets and anything that looks li
   <img src="./assets/flight-plan.svg" alt="Flight plan. Flown: first repositories in 2022, computer vision, a carbon-fibre Shell Eco-marathon car shell, and now team lead at COSMONOVA building VibeStudio. Planned: VibeStudio v1, a hardware company, and a CubeSat from Uzbekistan." width="100%" />
 </p>
 
+## Play: launch a CubeSat
+
+<p align="center">
+  <img src="./assets/launch-console.svg" alt="Launch console. Four stages: liftoff, stage separation, deploy the CubeSat, first light." width="100%" />
+</p>
+
+<details>
+<summary><b>Ignite engines</b>, stage 1 of 4</summary>
+<br />
+<img src="./assets/launch-1.svg" alt="Stage 1: a rocket lifts off from a pad in Uzbekistan." width="100%" />
+
+<details>
+<summary><b>Separate the booster</b>, stage 2 of 4</summary>
+<br />
+<img src="./assets/launch-2.svg" alt="Stage 2: the booster separates and the upper stage flies on." width="100%" />
+
+<details>
+<summary><b>Deploy the CubeSat</b>, stage 3 of 4</summary>
+<br />
+<img src="./assets/launch-3.svg" alt="Stage 3: the fairing opens and the CubeSat unfolds its solar wings." width="100%" />
+
+<details>
+<summary><b>Take the first picture</b>, stage 4 of 4</summary>
+<br />
+<img src="./assets/launch-4.svg" alt="Stage 4: first light over New Tashkent, revealing a stadium built between 2023 and 2025." width="100%" />
+
+</details>
+</details>
+</details>
+</details>
+
 ## Orbit
 
 With team COSMONOVA I built a review queue for Uzspace Challenge 2. It compares Sentinel-2 imagery of New Tashkent from 2023 and 2025 and ranks every physical change a planner may need to check.
