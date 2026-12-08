@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300" role="img" aria-label="Abdulbosit — Orbital telemetry and maker studio header">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07090d"/>
+      <stop offset="60%" stop-color="#0b0f16"/>
+      <stop offset="100%" stop-color="#0e141f"/>
+    </linearGradient>
+    <linearGradient id="swathGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9cc3ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#9cc3ff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#9cc3ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="radarGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9cc3ff" stop-opacity="0.14"/>
+      <stop offset="70%" stop-color="#9cc3ff" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#9cc3ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="microGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#18202c" stroke-width="0.75"/>
+    </pattern>
+    <clipPath id="radarClip">
+      <circle cx="690" cy="154" r="102"/>
+    </clipPath>
+    <clipPath id="frameClip">
+      <rect x="0" y="0" width="880" height="300" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Plus Jakarta Sans", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, "SFMono-Regular", "IBM Plex Mono", Menlo, Consolas, monospace; }
+
+    @keyframes sweepSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbitDot {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes swathDrift {
+      0% { transform: translateX(-120px); opacity: 0.15; }
+      50% { opacity: 0.9; }
+      100% { transform: translateX(120px); opacity: 0.15; }
+    }
+    @keyframes pulseLed {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    @keyframes pingRing {
+      0% { r: 3; opacity: 0.85; }
+      100% { r: 16; opacity: 0; }
+    }
+
+    .sweep {
+      transform-origin: 690px 154px;
+      animation: sweepSpin 11s linear infinite;
+    }
+    .sat-track {
+      transform-origin: 690px 154px;
+      animation: orbitDot 16s linear infinite;
+    }
+    .swath {
+      animation: swathDrift 7s ease-in-out infinite alternate;
+    }
+    .led-live {
+      animation: pulseLed 2.6s ease-in-out infinite;
+    }
+    .ping {
+      animation: pingRing 3.2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sweep, .sat-track, .swath, .led-live, .ping {
+        animation: none;
+      }
+    }
+  </style>
+
+  <g clip-path="url(#frameClip)">
+    <!-- Base obsidian plate -->
+    <rect width="880" height="300" fill="url(#bgGrad)"/>
+    <rect width="880" height="300" fill="url(#microGrid)" opacity="0.7"/>
+
+    <!-- Subtle top hairline telemetry bar -->
+    <rect x="0" y="0" width="880" height="34" fill="#0d121a" opacity="0.9"/>
+    <line x1="0" y1="34" x2="880" y2="34" stroke="#1f2937" stroke-width="1"/>
+
+    <!-- Top bar left: live lock indicator -->
+    <circle cx="26" cy="17" r="3.5" fill="#3fb96b" class="led-live"/>
+    <text x="38" y="21" class="mono" font-size="11" fill="#9fb0c4" letter-spacing="0.4">GROUND STATION // TASHKENT</text>
+
+    <!-- Top bar right: real coordinates -->
+    <text x="854" y="21" text-anchor="end" class="mono" font-size="11" fill="#6f7f93">41.2995°N  69.2401°E  UTC+5</text>
+
+    <!-- Left column: Identity -->
+    <text x="36" y="102" class="sans" font-size="44" font-weight="700" fill="#f1f5f9" letter-spacing="-1.2">Abdulbosit</text>
+    <text x="252" y="102" class="mono" font-size="15" font-weight="500" fill="#6f8096">/1215</text>
+
+    <text x="36" y="138" class="sans" font-size="16" font-weight="400" fill="#c3cedb">
+      Building visual studios for AI agents, orbital change-detection
+    </text>
+    <text x="36" y="162" class="sans" font-size="16" font-weight="400" fill="#c3cedb">
+      pipelines, and physical machines from Uzbekistan.
+    </text>
+
+    <!-- Hairline divider -->
+    <line x1="36" y1="188" x2="496" y2="188" stroke="#1e2734" stroke-width="1"/>
+
+    <!-- 3 concise live status readouts -->
+    <g transform="translate(36, 212)">
+      <text x="0" y="0" class="mono" font-size="10.5" fill="#6f8096">CURRENT BUILD</text>
+      <text x="0" y="19" class="sans" font-size="13.5" font-weight="600" fill="#e2e8f0">VibeStudio</text>
+      <text x="0" y="36" class="mono" font-size="10.5" fill="#8899ad">Visual MCP studio</text>
+    </g>
+
+    <g transform="translate(200, 212)">
+      <text x="0" y="0" class="mono" font-size="10.5" fill="#6f8096">ACTIVE SECTOR</text>
+      <text x="0" y="19" class="sans" font-size="13.5" font-weight="600" fill="#e2e8f0">New Tashkent</text>
+      <text x="0" y="36" class="mono" font-size="10.5" fill="#8899ad">Sentinel-2 change ops</text>
+    </g>
+
+    <g transform="translate(376, 212)">
+      <text x="0" y="0" class="mono" font-size="10.5" fill="#6f8096">WORKSHOP</text>
+      <text x="0" y="19" class="sans" font-size="13.5" font-weight="600" fill="#e2e8f0">MyCNC &amp; 3DP</text>
+      <text x="0" y="36" class="mono" font-size="10.5" fill="#8899ad">Smart Spool / ESP32</text>
+    </g>
+
+    <!-- Vertical separator before instrument scope -->
+    <line x1="548" y1="54" x2="548" y2="278" stroke="#1c2430" stroke-width="1" stroke-dasharray="3 4"/>
+
+    <!-- Right side: Animated Orbital Swath & Sector Scope -->
+    <circle cx="690" cy="154" r="110" fill="url(#radarGlow)"/>
+
+    <!-- Concentric range rings -->
+    <circle cx="690" cy="154" r="102" fill="none" stroke="#222e3e" stroke-width="1"/>
+    <circle cx="690" cy="154" r="70" fill="none" stroke="#1c2634" stroke-width="1" stroke-dasharray="2 4"/>
+    <circle cx="690" cy="154" r="38" fill="none" stroke="#1c2634" stroke-width="1"/>
+
+    <!-- Axis crosshairs -->
+    <line x1="576" y1="154" x2="804" y2="154" stroke="#1a2330" stroke-width="1"/>
+    <line x1="690" y1="44" x2="690" y2="264" stroke="#1a2330" stroke-width="1"/>
+
+    <!-- Inside radar clip: topographic sector contours + drifting Sentinel swath + sweep wedge -->
+    <g clip-path="url(#radarClip)">
+      <!-- Subtle New Tashkent / Chirchik river stylized vector contour -->
+      <path d="M 605 215 Q 642 182 678 164 T 745 112 T 788 86" fill="none" stroke="#2a3d55" stroke-width="1.4"/>
+      <path d="M 596 196 Q 648 168 692 146 T 772 95" fill="none" stroke="#1f2d40" stroke-width="1" stroke-dasharray="4 3"/>
+
+      <!-- Drifting Sentinel-2 imaging swath band -->
+      <g class="swath">
+        <rect x="668" y="42" width="44" height="224" fill="url(#swathGrad)" transform="rotate(-22 690 154)"/>
+        <line x1="690" y1="42" x2="690" y2="266" stroke="#9cc3ff" stroke-opacity="0.35" stroke-width="0.9" transform="rotate(-22 690 154)"/>
+      </g>
+
+      <!-- Rotating radar scan wedge -->
+      <g class="sweep">
+        <path d="M 690 154 L 690 52 A 102 102 0 0 1 762 82 Z" fill="#9cc3ff" fill-opacity="0.11"/>
+        <line x1="690" y1="154" x2="690" y2="52" stroke="#9cc3ff" stroke-opacity="0.65" stroke-width="1.2"/>
+      </g>
+    </g>
+
+    <!-- Inclined elliptical orbital path -->
+    <ellipse cx="690" cy="154" rx="112" ry="44" fill="none" stroke="#365070" stroke-width="1" stroke-dasharray="4 4" transform="rotate(-24 690 154)"/>
+
+    <!-- Orbiting satellite marker -->
+    <g class="sat-track">
+      <circle cx="690" cy="52" r="3.5" fill="#9cc3ff"/>
+      <circle cx="690" cy="52" r="7" fill="none" stroke="#9cc3ff" stroke-opacity="0.4" stroke-width="1"/>
+    </g>
+
+    <!-- Target lock point (Tashkent sector) -->
+    <circle cx="690" cy="154" r="3" fill="#3fb96b"/>
+    <circle cx="690" cy="154" r="3" fill="none" stroke="#3fb96b" stroke-width="1.2" class="ping"/>
+
+    <!-- Secondary site markers -->
+    <rect x="646" y="182" width="5" height="5" fill="#e5a00d" transform="rotate(45 648.5 184.5)"/>
+    <rect x="734" y="118" width="5" height="5" fill="#9cc3ff" transform="rotate(45 736.5 120.5)"/>
+
+    <!-- Scope corner labels -->
+    <text x="564" y="56" class="mono" font-size="9.5" fill="#5e6f84">SWATH 290KM</text>
+    <text x="854" y="280" text-anchor="end" class="mono" font-size="9.5" fill="#5e6f84">LOCK // NOMINAL</text>
+
+    <!-- Crisp outer frame -->
+    <rect x="0.5" y="0.5" width="879" height="299" rx="14" fill="none" stroke="#222d3c" stroke-width="1"/>
+  </g>
+</svg>
