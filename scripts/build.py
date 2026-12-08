@@ -292,8 +292,8 @@ def tile_orbit():
           f'<g class="beam"><rect x="0" y="-26" width="{PW}" height="26" fill="{GLINT}" fill-opacity=".1"/>'
           f'<rect x="0" y="-1" width="{PW}" height="2" fill="{GLINT}"/></g></g>'
           f'<rect x=".5" y=".5" width="{PW-1}" height="{PH-1}" rx="8" fill="none" stroke="{LINE2}"/></g>')
-    css = (".scan{clip-path:inset(0 0 100% 0);animation:sc 7s infinite}"
-                      f".beam{{animation:bm 7s infinite}}@keyframes bm{{0%,6%{{transform:translateY(0);opacity:1}}52%{{transform:translateY({PH}px);opacity:1}}"
+    css = (".scan{clip-path:inset(0 0 100% 0);animation:sc 7s -4s infinite}"
+                      f".beam{{animation:bm 7s -4s infinite}}@keyframes bm{{0%,6%{{transform:translateY(0);opacity:1}}52%{{transform:translateY({PH}px);opacity:1}}"
            f"56%,100%{{transform:translateY({PH}px);opacity:0}}}}"
            ".scan,.beam{animation-timing-function:cubic-bezier(.45,0,.55,1)}"
            "@media (prefers-reduced-motion:reduce){.scan{animation:none;clip-path:none}.beam{animation:none;opacity:0}}")
@@ -327,15 +327,15 @@ def tile_agents():
               f'<rect x="{ax+28}" y="{yy+16}" width="{w-30}" height="8" rx="3" fill="{INK3 if i else DANGER}"/></g>')
     # cursor
     cur = (f'<g><path d="M0 0L0 22L6 16L10 26L14 24L10 15L18 15Z" fill="{INK}" stroke="{VOID}" stroke-width="1.5"/>'
-           f'<animateMotion dur="7s" repeatCount="indefinite" keyTimes="0;0.18;0.42;0.55;1" keyPoints="0;0.33;0.66;1;1" calcMode="linear" '
+           f'<animateMotion dur="7s" begin="-4.6s" repeatCount="indefinite" keyTimes="0;0.18;0.42;0.55;1" keyPoints="0;0.33;0.66;1;1" calcMode="linear" '
            f'path="M300 290L{bx-9} {by+2}L{bx+bw+8} {by+bh+6}L520 140"/></g>')
     c.add(cur)
-    css = (".pen{stroke-dasharray:1;stroke-dashoffset:1;animation:pen 7s infinite}"
+    css = (".pen{stroke-dasharray:1;stroke-dashoffset:1;animation:pen 7s -4.6s infinite}"
            "@keyframes pen{0%,18%{stroke-dashoffset:1;opacity:1}42%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}"
-           ".pin{opacity:0;animation:pop 7s infinite}@keyframes pop{0%,42%{opacity:0}46%,92%{opacity:1}100%{opacity:0}}"
-           ".chip{opacity:0;animation:chip 7s infinite}"
+           ".pin{opacity:0;animation:pop 7s -4.6s infinite}@keyframes pop{0%,42%{opacity:0}46%,92%{opacity:1}100%{opacity:0}}"
+           ".chip{opacity:0;animation:chip 7s -4.6s infinite}"
            "@keyframes chip{0%,55%{opacity:0;transform:translateX(-40px)}62%,92%{opacity:1;transform:translateX(0)}100%{opacity:0}}"
-           ".c1{animation-delay:.25s}.c2{animation-delay:.5s}"
+           ".c1{animation-delay:-4.35s}.c2{animation-delay:-4.1s}"
            "@media (prefers-reduced-motion:reduce){.pen{animation:none;stroke-dashoffset:0}.pin,.chip{animation:none;opacity:1}}")
     c.save("tile-agents.svg", css, "Agents", "A cursor draws a red box around a button; a screenshot, selector and styles slide into the agent panel.")
 
@@ -358,12 +358,12 @@ def tile_machines():
               f'<circle cx="{wx}" cy="282" r="6" fill="{INK2}"/></g>')
     # nozzle following the outer pass
     c.add(f'<g><path d="M-9 -26H9L4 -8L0 0L-4 -8Z" fill="{INK}"/><rect x="-16" y="-40" width="32" height="14" rx="3" fill="{INK3}"/>'
-          f'<animateMotion dur="8s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.6;1" calcMode="linear" path="{shell}"/></g>')
+          f'<animateMotion dur="8s" begin="-5.2s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.6;1" calcMode="linear" path="{shell}"/></g>')
     c.text(560, 66, "carbon fibre", 15, INK3, 500, "mono", anchor="end")
-    css = (".ly{stroke-dasharray:1;stroke-dashoffset:1;animation:ly 8s infinite linear}"
+    css = (".ly{stroke-dasharray:1;stroke-dashoffset:1;animation:ly 8s -5.2s infinite linear}"
            "@keyframes ly{0%{stroke-dashoffset:1;opacity:1}60%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}"
-           ".l1{animation-delay:.25s}.l2{animation-delay:.5s}"
-           ".win,.wheel{opacity:0;animation:fadein 8s infinite}@keyframes fadein{0%,58%{opacity:0}66%,92%{opacity:1}100%{opacity:0}}"
+           ".l1{animation-delay:-4.95s}.l2{animation-delay:-4.7s}"
+           ".win,.wheel{opacity:0;animation:fadein 8s -5.2s infinite}@keyframes fadein{0%,58%{opacity:0}66%,92%{opacity:1}100%{opacity:0}}"
            "@media (prefers-reduced-motion:reduce){.ly{animation:none;stroke-dashoffset:0}.win,.wheel{animation:none;opacity:1}}")
     c.save("tile-machines.svg", css, "Machines", "A toolhead traces the side profile of an eco-marathon car shell, then the windscreen and wheels appear.")
 
@@ -434,16 +434,158 @@ def cubesat_stl():
 
 
 def readme():
+    import hashlib, re
     tpl = open(os.path.join(HERE, "README.template.md"), encoding="utf-8").read()
     geo = open(os.path.join(ROOT, "assets", "src", "top-sites.geojson"), encoding="utf-8").read()
     md = tpl.replace("{{MAP}}", geo).replace("{{CUBESAT}}", cubesat_stl())
+    def bust(m):  # GitHub's image proxy caches by URL, so every change gets a new URL
+        f = os.path.join(ROOT, "assets", m.group(1))
+        return f"./assets/{m.group(1)}?v=" + hashlib.md5(open(f, "rb").read()).hexdigest()[:8]
+    md = re.sub(r"\./assets/([\w-]+\.svg)", bust, md)
     open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8", newline="\n").write(md)
     print("README.md", round(len(md) / 1024), "KB")
+
+
+# ───────────────────────────── map of the top sites ─────────────────────────────
+def site_map():
+    W, H = 1280, 600
+    c = Canvas(W, H, "map"); frame(c)
+    geo = json.load(open(os.path.join(ROOT, "assets", "src", "top-sites.geojson"), encoding="utf-8"))
+    pts = [p for f in geo["features"] for poly in f["geometry"]["coordinates"] for ring in poly for p in ring]
+    lo0, lo1 = min(p[0] for p in pts), max(p[0] for p in pts)
+    la0, la1 = min(p[1] for p in pts), max(p[1] for p in pts)
+    kx = math.cos(math.radians((la0 + la1) / 2))
+    MX0, MY0, MW, MH = 56, 120, W - 112, H - 196
+    padf = 0.08
+    sw, sh = (lo1 - lo0) * kx, (la1 - la0)
+    k = min(MW / (sw * (1 + 2 * padf)), MH / (sh * (1 + 2 * padf)))
+    ox = MX0 + (MW - sw * k) / 2; oy = MY0 + (MH - sh * k) / 2
+    P = lambda lo, la: (ox + (lo - lo0) * kx * k, oy + (la1 - la) * k)
+    c.text(56, 64, "Top 12 of 1,985 sites", 26, INK, 700)
+    c.text(56, 94, "New Tashkent, ranked by review priority", 18, INK3, 500)
+    c.add(f'<rect x="{MX0}" y="{MY0}" width="{MW}" height="{MH}" rx="10" fill="{PANEL}" stroke="{LINE}" stroke-width="1.2"/>')
+    grid_at = len(c.body)
+    # graticule every 0.02 degrees
+    g = []; step = 0.02
+    lo = math.ceil(lo0 / step) * step - step * 3
+    while lo < lo1 + step * 3:
+        x, _ = P(lo, la0)
+        if MX0 < x < MX0 + MW:
+            g.append(f"M{x:.1f} {MY0}V{MY0+MH}")
+            c.text(x + 4, MY0 + MH - 8, f"{lo:.2f}° E", 12, INK4, 500, "mono")
+        lo += step
+    la = math.ceil(la0 / step) * step - step * 3
+    while la < la1 + step * 3:
+        _, y = P(lo0, la)
+        if MY0 < y < MY0 + MH:
+            g.append(f"M{MX0} {y:.1f}H{MX0+MW}")
+            c.text(MX0 + 8, y - 6, f"{la:.2f}° N", 12, INK4, 500, "mono")
+        la += step
+    c.body.insert(grid_at, f'<path d="{"".join(g)}" stroke="{LINE}" stroke-width="1" stroke-dasharray="2 5"/>')
+    css = []
+    for i, f in enumerate(geo["features"]):
+        pr = f["properties"]; col = pr["stroke"]
+        d = "".join("M" + "L".join(f"{P(*q)[0]:.1f} {P(*q)[1]:.1f}" for q in ring) + "Z"
+                    for poly in f["geometry"]["coordinates"] for ring in poly)
+        ring_pts = [P(*q) for poly in f["geometry"]["coordinates"] for ring in poly for q in ring]
+        cx = sum(p[0] for p in ring_pts) / len(ring_pts); cy = sum(p[1] for p in ring_pts) / len(ring_pts)
+        c.add(f'<circle class="s{i}" cx="{cx:.1f}" cy="{cy:.1f}" r="14" fill="none" stroke="{col}" stroke-width="2"/>')
+        css.append(f".s{i}{{transform-origin:{cx:.1f}px {cy:.1f}px;animation:ping 12s {i - 12}s infinite}}")
+        c.add(f'<path d="{d}" fill="{col}" fill-opacity=".35" stroke="{col}" stroke-width="2" stroke-linejoin="round"/>')
+        c.text(cx + 14, cy - 10, f"{pr['rank']}", 15, INK, 700, halo=PANEL)
+    # scale bar, 1 km
+    km = k / 110.95  # pixels per km along a meridian
+    bx, by = MX0 + MW - 24 - km, MY0 + MH - 22
+    c.add(f'<path d="M{bx:.1f} {by}H{bx+km:.1f}M{bx:.1f} {by-6}V{by+6}M{bx+km:.1f} {by-6}V{by+6}" stroke="{INK3}" stroke-width="1.5"/>')
+    c.text(bx, by - 12, "1 km", 13, INK3, 500)
+    # legend
+    c.add(f'<rect x="56" y="{H-50}" width="16" height="16" rx="4" fill="{TIER_A}" fill-opacity=".35" stroke="{TIER_A}" stroke-width="2"/>')
+    c.text(82, H - 37, "Tier A, review first", 16, INK3, 500)
+    c.runs(300, H - 37, [("Every site: ", INK3, "sans", 500), ("requires_review", INK2, "mono", 500)], 16)
+    c.text(W - 56, H - 37, "Sentinel-2, Aug 2023 to Aug 2025", 16, INK3, 500, anchor="end")
+    css += ["@keyframes ping{0%{transform:scale(.6);opacity:0}2%{opacity:1}10%{transform:scale(2.4);opacity:0}100%{opacity:0}}",
+            "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"]
+    c.save("site-map.svg", "".join(css), "Top 12 review sites",
+           "Map of the 12 highest-priority construction change sites in New Tashkent, all tier A, each pinging in rank order.")
+
+
+# ───────────────────────────── CubeSat blueprint ─────────────────────────────
+def cubesat_blueprint():
+    W, H = 1280, 560
+    c = Canvas(W, H, "cubesat"); frame(c)
+    c.text(56, 92, "Next stop: orbit", 34, INK, 700)
+    for i, l in enumerate(["A 3U CubeSat: 10 × 10 × 34 cm, up to 4 kg,",
+                           "with deployable solar wings and a camera",
+                           "on the face that points at the Earth.",
+                           "It's the class of satellite I want to build",
+                           "and launch from Uzbekistan."]):
+        c.text(56, 150 + i * 36, l, 22, INK2 if i < 3 else INK, 500 if i < 3 else 600)
+    c.text(56, 360, "1U = 10 cm cube. Three of them stacked.", 18, INK3, 500)
+    c.text(56, 388, "Open the 3D model below to rotate it.", 18, INK3, 500)
+
+    s, cx, cy = 0.92, 900, 420
+    def iso(x, y, z): return (cx + (x - y) * 0.866 * s, cy + (x + y) * 0.5 * s - z * s)
+    def poly(ptsl): return "M" + "L".join(f"{iso(*q)[0]:.1f} {iso(*q)[1]:.1f}" for q in ptsl) + "Z"
+    def wing(sx):
+        out = []
+        for kk in range(2):
+            xa, xb = sx * (56 + 104 * kk), sx * (156 + 104 * kk)
+            out.append(f'<path d="{poly([(xa,0,20),(xb,0,20),(xb,0,320),(xa,0,320)])}" fill="#0d1a2c" stroke="{GLINT}" stroke-width="1.6"/>')
+            grid = []
+            for j in range(1, 3):
+                xx = xa + (xb - xa) * j / 3
+                a, b = iso(xx, 0, 20), iso(xx, 0, 320); grid.append(f"M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}")
+            for j in range(1, 6):
+                zz = 20 + 300 * j / 6
+                a, b = iso(xa, 0, zz), iso(xb, 0, zz); grid.append(f"M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}")
+            out.append(f'<path d="{"".join(grid)}" stroke="{GLINT}" stroke-opacity=".35" stroke-width="1"/>')
+        out.append(f'<path d="{poly([(sx*50,0,160),(sx*56,0,160),(sx*56,0,180),(sx*50,0,180)])}" fill="{INK3}"/>')
+        hx, hy = iso(sx * 50, 0, 170)
+        return f'<g class="w{"r" if sx > 0 else "l"}" style="transform-origin:{hx:.1f}px {hy:.1f}px">{"".join(out)}</g>'
+    c.add(wing(-1))
+    top = [(-50,-50,340.5),(50,-50,340.5),(50,50,340.5),(-50,50,340.5)]
+    fx = [(50,-50,0),(50,50,0),(50,50,340.5),(50,-50,340.5)]
+    fy = [(-50,50,0),(50,50,0),(50,50,340.5),(-50,50,340.5)]
+    c.add(f'<path d="{poly(fy)}" fill="{PANEL}" stroke="{INK2}" stroke-width="1.6" stroke-linejoin="round"/>')
+    c.add(f'<path d="{poly(fx)}" fill="{RAISED}" stroke="{INK2}" stroke-width="1.6" stroke-linejoin="round"/>')
+    c.add(f'<path d="{poly(top)}" fill="{RAISED2}" stroke="{INK2}" stroke-width="1.6" stroke-linejoin="round"/>')
+    seams = []
+    for zz in (113.5, 227):
+        for a3, b3 in (((-50, 50, zz), (50, 50, zz)), ((50, 50, zz), (50, -50, zz))):
+            a, b = iso(*a3), iso(*b3); seams.append(f"M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}")
+    c.add(f'<path d="{"".join(seams)}" stroke="{LINE2}" stroke-width="1.4" stroke-dasharray="5 4"/>')
+    # camera aperture on the front face, antennas on top
+    ax, ay = iso(0, 50, 60)
+    c.add(f'<ellipse cx="{ax:.1f}" cy="{ay:.1f}" rx="22" ry="26" transform="rotate(-30 {ax:.1f} {ay:.1f})" fill="{VOID}" stroke="{INK3}" stroke-width="1.5"/>')
+    ant = []
+    for d3 in ((170, 0), (-170, 0), (0, 170), (0, -170)):
+        a, b = iso(0, 0, 342), iso(d3[0], d3[1], 342); ant.append(f"M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}")
+    c.add(f'<path d="{"".join(ant)}" stroke="{INK3}" stroke-width="1.6"/>')
+    c.add(wing(1))
+    # dimensions
+    a, b = iso(-50, 50, 0), iso(-50, 50, 340.5)
+    dx = a[0] - 34
+    c.add(f'<path d="M{dx:.1f} {a[1]:.1f}V{b[1]:.1f}M{dx-6:.1f} {a[1]:.1f}H{dx+6:.1f}M{dx-6:.1f} {b[1]:.1f}H{dx+6:.1f}" stroke="{REVIEW}" stroke-width="1.4"/>')
+    c.add(f'<g transform="rotate(-90 {dx-10:.1f} {(a[1]+b[1])/2:.1f})">')
+    c.text(dx - 10, (a[1] + b[1]) / 2 - 2, "340.5 mm", 15, REVIEW, 500, "mono", anchor="middle")
+    c.add('</g>')
+    a, b = iso(-50, 50, 0), iso(50, 50, 0)
+    c.add(f'<path d="M{a[0]:.1f} {a[1]+26:.1f}L{b[0]:.1f} {b[1]+26:.1f}" stroke="{REVIEW}" stroke-width="1.4"/>')
+    c.text((a[0] + b[0]) / 2 - 8, (a[1] + b[1]) / 2 + 52, "100 mm", 15, REVIEW, 500, "mono", anchor="middle")
+    for zz, lab in ((57, "1U"), (170, "2U"), (284, "3U")):
+        p2 = iso(50, -50, zz)
+        c.text(p2[0] + 12, p2[1] + 5, lab, 14, INK3, 500, "mono")
+    css = (".wr,.wl{animation:dep 9s -5s infinite cubic-bezier(.45,0,.55,1)}"
+           "@keyframes dep{0%,12%{transform:rotate(30deg) scaleX(.04) rotate(-30deg)}34%,88%{transform:rotate(30deg) scaleX(1) rotate(-30deg)}"
+           "100%{transform:rotate(30deg) scaleX(.04) rotate(-30deg)}}"
+           "@media (prefers-reduced-motion:reduce){.wr,.wl{animation:none}}")
+    c.save("cubesat.svg", css, "3U CubeSat",
+           "An isometric drawing of a 3U CubeSat, 100 by 100 by 340.5 millimetres, whose solar wings unfold and fold.")
 
 
 if __name__ == "__main__":
     st = stats()
     print("stats:", {k: v for k, v in st.items() if k != "langs"}, [(n, round(f, 3)) for n, f, _ in st["langs"]])
     hero(st); flight(); tile_orbit(); tile_agents(); tile_machines(); telemetry(st)
-    cards.card_queue(); cards.card_vibe()
+    cards.card_queue(); cards.card_vibe(); site_map(); cubesat_blueprint()
     readme()

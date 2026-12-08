@@ -4,33 +4,31 @@
   <img src="./assets/hero.svg" alt="Abdulbosit. Software for satellites and AI agents; hardware for the road, the workshop and, next, orbit. A radar shows current projects on the inner ring and ambitions, out to a CubeSat in orbit, on the outer rings." width="100%" />
 </p>
 
-I'm Abdulbosit, from Uzbekistan. I like cars, rockets and anything that looks like the future, so I build in three directions at once: software that watches the Earth from orbit, tools that let people show AI agents what they mean, and machines I can hold. The radar above is the honest map: solid dots are running, dashed ones are where I'm headed.
+I'm Abdulbosit, from Uzbekistan. I like cars, rockets and anything that looks like the future, so I build in three directions at once. The radar above is the honest map: solid dots are running, dashed ones are where I'm headed.
 
-<table>
-  <tr>
-    <td width="33%"><a href="#orbit"><img src="./assets/tile-orbit.svg" alt="Orbit: a satellite scan reveals new construction." width="100%" /></a></td>
-    <td width="33%"><a href="#agents"><img src="./assets/tile-agents.svg" alt="Agents: a red box drawn on a page is sent to an AI agent." width="100%" /></a></td>
-    <td width="33%"><a href="#machines"><img src="./assets/tile-machines.svg" alt="Machines: a toolhead traces an eco-marathon car shell." width="100%" /></a></td>
-  </tr>
-</table>
-
-<p align="center"><sub>Click a tile to jump to it.</sub></p>
-
-<br />
+<p align="center"><a href="#orbit"><img src="./assets/tile-orbit.svg" alt="Orbit: a satellite scan reveals new construction." width="32.6%" /></a>&nbsp;<a href="#agents"><img src="./assets/tile-agents.svg" alt="Agents: a red box drawn on a page is sent to an AI agent." width="32.6%" /></a>&nbsp;<a href="#machines"><img src="./assets/tile-machines.svg" alt="Machines: a toolhead traces an eco-marathon car shell." width="32.6%" /></a></p>
 
 <p align="center">
   <img src="./assets/flight-plan.svg" alt="Flight plan. Flown: first repositories in 2022, computer vision, a carbon-fibre Shell Eco-marathon car shell, and now team lead at COSMONOVA building VibeStudio. Planned: VibeStudio v1, a hardware company, and a CubeSat from Uzbekistan." width="100%" />
 </p>
 
-<br />
-
 ## Orbit
 
-With team COSMONOVA I built a review queue for Uzspace Challenge 2. It compares Sentinel-2 imagery of New Tashkent from August 2023 and August 2025, across 527 km², and ranks every physical change a planner may need to check. The map below is live: zoom in and click a site. These are the top 12 of 1,985, and every one still says `requires_review`, because a satellite shows that the ground changed, never whether it was allowed.
+With team COSMONOVA I built a review queue for Uzspace Challenge 2. It compares Sentinel-2 imagery of New Tashkent from 2023 and 2025 and ranks every physical change a planner may need to check.
+
+<p align="center">
+  <img src="./assets/site-map.svg" alt="Map of the top 12 review sites in New Tashkent, all tier A." width="100%" />
+</p>
+
+<details>
+<summary><b>Open the live map</b>: zoom in and click any of the 12 sites</summary>
+<br />
 
 ```geojson
 {{MAP}}
 ```
+
+</details>
 
 <details>
 <summary><b>How good is it?</b> The honest numbers</summary>
@@ -40,22 +38,20 @@ With team COSMONOVA I built a review queue for Uzspace Challenge 2. It compares 
 The detection models are pretrained, not trained by us. Thresholds were tuned on 8 development points and only reported on 26 others. [Read the code](https://github.com/Abdulbosit1215/cosmonova-construction-review).
 </details>
 
-<br />
-
 ## Agents
 
-Telling an AI agent "the button, no, the other one, a bit lower" wastes everyone's time. [VibeStudio](https://github.com/Abdulbosit1215/VibeStudio) lets you point instead: draw a red box on your live site or a paused video frame, press **Show my agent**, and your agent gets the screenshot, the CSS selector and the styles. It also edits pages visually and cuts video on a multi-track timeline, locally, next to whichever agent you already use.
+Telling an AI agent "the button, no, the other one, a bit lower" wastes everyone's time. [VibeStudio](https://github.com/Abdulbosit1215/VibeStudio) lets you point at it instead.
 
-<a href="https://github.com/Abdulbosit1215/VibeStudio"><img src="./assets/card-vibestudio.svg" alt="VibeStudio: a red pen box on a page, then the screenshot, selector and styles the agent receives." width="100%" /></a>
-
-<br />
+<p align="center">
+  <a href="https://github.com/Abdulbosit1215/VibeStudio"><img src="./assets/card-vibestudio.svg" alt="VibeStudio: a red pen box on a page, then the screenshot, selector and styles the agent receives." width="100%" /></a>
+</p>
 
 ## Machines
 
-Off the screen I build things that move or make. With my team I built a Shell Eco-marathon car with a carbon-fibre shell, where every gram and every bit of drag shows up in the result. I'm also building my own CNC machine and 3D-printing tools, and I work with ESP32 boards and KiCad.
+With my team I built a Shell Eco-marathon car with a carbon-fibre shell, where every gram and every bit of drag shows up in the result. I'm also building my own CNC machine and 3D-printing tools, and I work with ESP32 boards and KiCad.
 
 <details>
-<summary><b>What I'm studying</b> Forks I read to learn how real systems are built</summary>
+<summary><b>What I'm studying</b>: forks I read to learn how real systems are built</summary>
 <br />
 
 | Repository | What it is |
@@ -68,19 +64,19 @@ Off the screen I build things that move or make. With my team I built a Shell Ec
 
 </details>
 
+<p align="center">
+  <img src="./assets/cubesat.svg" alt="Next stop: orbit. An isometric drawing of a 3U CubeSat, 10 by 10 by 34 centimetres, with solar wings that unfold." width="100%" />
+</p>
+
+<details>
+<summary><b>Open the 3D model</b>: drag to rotate, scroll to zoom</summary>
 <br />
-
-## Next stop: orbit
-
-This is the satellite class I want to build: a 3U CubeSat, 10 × 10 × 34 cm, with deployed solar wings and a camera pointed at the Earth. Drag it to rotate, scroll to zoom. The review queue taught me what to do with imagery once it reaches the ground; the next step is putting the camera up there myself.
 
 ```stl
 {{CUBESAT}}
 ```
 
-<br />
-
-## Telemetry
+</details>
 
 <p align="center">
   <img src="./assets/telemetry.svg" alt="Live GitHub numbers: public repositories, contributions in the last year, followers, days since my first commit, and languages." width="100%" />
@@ -100,10 +96,6 @@ This is the satellite class I want to build: a 3U CubeSat, 10 × 10 × 34 cm, wi
 
 </details>
 
-<br />
-
-## Say hello
-
-I'm on X as [@Abdulbosit1215](https://x.com/Abdulbosit1215). If you work on satellites, cars, agent tooling or anything with a launch date, open an issue on one of my projects.
-
-<sub>Every graphic here is a hand-built SVG generated by <code>scripts/build.py</code>. The terrain in the tiles is illustrative; the map, numbers and CubeSat dimensions are real.</sub>
+<p align="center">
+  <a href="https://x.com/Abdulbosit1215">X @Abdulbosit1215</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/Abdulbosit1215?tab=repositories">All repositories</a>
+</p>
