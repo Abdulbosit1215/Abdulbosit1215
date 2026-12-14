@@ -5,15 +5,16 @@ and compiles README.md from scripts/README.template.md.
 """
 import base64
 import hashlib
-import json
 import math
 import os
+from pathlib import Path
 import random
 import re
 
 from svgkit import *
 import cards
 import launch
+import skyline
 
 ROOT = os.path.join(HERE, "..")
 
@@ -529,8 +530,8 @@ def site_swipes():
     sheet(c, grid=True)
     meta = launch.load_site_meta()
 
-    c.text(48, 64, "Built between August 2023 and August 2025", 32, INK, 700, "display", track=-14)
-    c.text(48, 96, "Real Sentinel-2 crops of sites the pipeline flagged. The red line is the outline it drew.", 19, INK2, 500)
+    c.text(48, 64, "New Tashkent from orbit", 36, INK, 700, "display", track=-14)
+    c.text(48, 96, "The red outlines show where our software spotted a change.", 21, INK2, 500)
 
     T, S, css = 9, 282, []
     for i, sid in enumerate(SWIPE_SIDS):
@@ -583,7 +584,7 @@ def site_swipes():
     c.save(
         "site-swipes.svg",
         "".join(css),
-        "Built between August 2023 and August 2025",
+        "New Tashkent from orbit, August 2023 and August 2025",
         "A dark COSMONOVA cartographic contact sheet displaying four real Sentinel-2 2023-to-2025 construction swipes.",
     )
 
@@ -612,7 +613,7 @@ def cubesat_blueprint():
         c.text(48, 148 + i * 36, l, 22, INK2 if i < 3 else INK, 500 if i < 3 else 700)
     c.add(f'<path d="M48 338H552" stroke="{RULE}" stroke-width="1.4"/>')
     c.text(48, 376, "1U = 10 cm cube. Three of them stacked.", 19, INK2, 500)
-    c.text(48, 408, "Open the interactive 3D model below to rotate it.", 19, INK, 600)
+    c.text(48, 408, "Select this drawing to rotate the 3D model.", 19, INK, 600)
     c.text(48, 510, "NADIR IMAGER  ·  DEPLOYABLE 2x2 ARRAYS  ·  UHF", 14, COBALT, 600, "mono")
 
     # Right half: Pitch-black CAD isometric viewport bay
@@ -761,26 +762,30 @@ def signal_console():
 
 
 def readme():
-    tpl = open(os.path.join(HERE, "README.template.md"), encoding="utf-8").read()
-    geo = open(os.path.join(ROOT, "assets", "src", "top-sites.geojson"), encoding="utf-8").read()
-    md = tpl.replace("{{MAP}}", geo).replace("{{CUBESAT}}", cubesat_stl())
+    # GitHub has dedicated file viewers for the GeoJSON and the STL.
+    assets = Path(OUT)
+    (assets / "cubesat.stl").write_text(cubesat_stl() + "\n", encoding="ascii", newline="\n")
+    md = (Path(HERE) / "README.template.md").read_text(encoding="utf-8")
 
     def bust(m):
-        f = os.path.join(ROOT, "assets", m.group(1))
-        return f"./assets/{m.group(1)}?v=" + hashlib.md5(open(f, "rb").read()).hexdigest()[:8]
+        version = hashlib.md5((assets / m.group(1)).read_bytes()).hexdigest()[:8]
+        return f"{m.group(0)}?v={version}"
 
     md = re.sub(r"\./assets/([\w-]+\.svg)", bust, md)
-    open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8", newline="\n").write(md)
-    print("README.md", round(len(md) / 1024), "KB")
+    readme_path = Path(ROOT) / "README.md"
+    readme_path.write_text(md, encoding="utf-8", newline="\n")
+    print("README.md", round(readme_path.stat().st_size / 1024), "KB")
 
 
 if __name__ == "__main__":
+    skyline.tashkent()
     hero()
     flight()
     tile_orbit()
     tile_agents()
     tile_machines()
     cards.card_queue()
+    cards.feedback_demo()
     cards.card_vibe()
     site_swipes()
     cubesat_blueprint()

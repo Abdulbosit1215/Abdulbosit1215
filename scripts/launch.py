@@ -372,14 +372,15 @@ def stage4_target(filename, sid, title, copy_lines, meta):
     for i, l in enumerate(copy_lines):
         c.text(44, 272 + i * 35, l, 22, INK2, 500)
     c.text(44, 412, "First light confirmed.", 26, EMERALD, 700, "display")
-    c.text(44, 446, "Pick another target below, or open the live map.", 19, INK, 500)
+    c.text(44, 446, "Try another site or find this one on the map.", 19, INK, 500)
     c.text(44, 526, "Contains modified Copernicus Sentinel data, 2023 to 2025.", 14, INK3, 500)
 
     # Right half: Pitch-black optical satellite imaging bay!
     bx, by, bw, bh = 636, 126, 616, 412
     aperture_box(c, bx, by, bw, bh, "ap4")
     c.add('<g clip-path="url(#ap4)">')
-    stars(c, bx, by, bx + bw, by + 130, 45, hash(sid) & 0xFFFF)
+    # Random accepts a string seed directly. Python's hash(sid) varies per run.
+    stars(c, bx, by, bx + bw, by + 130, 45, sid)
 
     S = 296
     ix = bx + (bw - S) // 2

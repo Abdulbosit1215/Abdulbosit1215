@@ -3,7 +3,9 @@ from svgkit import *
 
 def img_uri(path, size=None):
     if path.lower().endswith(".svg"):
-        return "data:image/svg+xml;base64," + base64.b64encode(open(path, "rb").read()).decode()
+        # Normalize CRLF checkouts before embedding the SVG.
+        with open(path, encoding="utf-8") as source:
+            return "data:image/svg+xml;base64," + base64.b64encode(source.read().encode()).decode()
     im = Image.open(path).convert("RGBA")
     if size:
         im = im.resize((size, size), Image.LANCZOS)
@@ -111,6 +113,56 @@ def pen_box(c, x0, y0, x1, y1, col, sw=4.0):
         f"M{x0+1} {y1+9}L{x0-3} {y0-7}"
     )
     c.add(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+def feedback_demo():
+    """Show one example of a pinned request, its CSS change and the result."""
+    c = Canvas(1120, 262, "feedback")
+    sheet(c, grid=True, marks=False)
+    c.add(f'<path d="M512 0V262" stroke="{BORDER}" stroke-width="2"/>')
+    c.add('<g fill="none" stroke="#2a456b" stroke-width="2" transform="rotate(-18 256 131)">'
+          '<ellipse cx="256" cy="131" rx="229" ry="73"/>'
+          '<ellipse cx="256" cy="131" rx="209" ry="65" stroke-dasharray="3 11"/>'
+          '<circle cx="27" cy="131" r="6" fill="#9cc3ff"/></g>')
+    c.add(f'<rect class="button" x="119" y="89" width="274" height="84" rx="12" fill="{AMBER}"/>')
+    c.add(f'<path d="M160 151L177 110L194 151L177 143Z" fill="{PAPER}"/>')
+    c.text(213, 144, "Launch", 40, PAPER, 700, "display", track=-18)
+    c.add('<g class="pin">')
+    pen_box(c, 104, 74, 408, 188, SIGNAL, 5)
+    for x, y in ((409, 74), (567, 56)):
+        c.add(f'<circle cx="{x}" cy="{y}" r="20" fill="{SIGNAL}"/>')
+        c.text(x, y + 9, "1", 26, PAPER, 700, "display", anchor="middle")
+    c.add('</g>')
+    c.add(f'<path class="cursor" d="M0 0L10 39L17 27L28 44L36 39L25 22L39 20Z" '
+          f'stroke="{PAPER}" stroke-width="3" stroke-linejoin="round" fill="{INK}"/>')
+    c.text(605, 67, "Make this button amber.", 32, INK, 700, "display", track=-12)
+    c.text(550, 120, "button.launch", 23, INK2, 600, "mono")
+    for y, color, label, class_name in (
+        (155, COBALT, "- background: #9cc3ff", "before"),
+        (210, AMBER, "+ background: #f0ad1c", "after"),
+    ):
+        c.add(f'<g class="{class_name}"><rect x="546" y="{y-23}" width="540" height="49" '
+              f'fill="{color}" opacity=".09"/>')
+        c.text(562, y + 11, label, 28, color, 600, "mono")
+        c.add(f'<rect x="1034" y="{y-11}" width="26" height="26" rx="3" fill="{color}"/></g>')
+    css = f"""
+    .cursor {{transform:translate(424px,198px)}}
+    @media (prefers-reduced-motion:no-preference) {{
+      .cursor {{animation:point 8s ease-in-out infinite}}
+      .pin {{animation:pin 8s ease-in-out infinite}}
+      .after {{animation:patch 8s ease-in-out infinite}}
+      .button {{animation:paint 8s ease-in-out infinite}}
+    }}
+    @keyframes point {{
+      0%,8%,56%,100% {{transform:translate(424px,198px)}}
+      25%,35% {{transform:translate(367px,103px)}}
+    }}
+    @keyframes pin {{0%,25%,99%,100%{{opacity:0}}30%,91%{{opacity:1}}}}
+    @keyframes patch {{0%,38%,99%,100%{{opacity:0}}46%,91%{{opacity:1}}}}
+    @keyframes paint {{0%,49%,100%{{fill:{COBALT}}}57%,92%{{fill:{AMBER}}}}}
+    """
+    c.save("feedback.svg", css, "Pointing at a button in VibeStudio",
+           "Illustrated feedback loop. A pin on the Launch button leads to a CSS change from blue to amber.")
 
 
 def card_vibe():
