@@ -71,13 +71,15 @@ def earth_limb_in(c, x, y, w, h, top_rel=304, r=4800):
     c.add(f'<circle cx="{cx_abs}" cy="{cy_abs}" r="{r+10}" fill="none" stroke="{GLINT}" stroke-opacity=".2" stroke-width="1.5"/>')
 
 
-def rocket_vertical():
+def rocket_vertical(body=SPACE_INK):
     return (
         f'<path d="M-9 -30L-13 0H13L9 -30Z" fill="{SPACE_MUTE}"/>'
-        f'<rect x="-15" y="-175" width="30" height="145" rx="2" fill="{SPACE_INK}"/>'
-        f'<path d="M-15 -175C-15 -200 -6 -217 0 -225C6 -217 15 -200 15 -175Z" fill="{SPACE_INK}"/>'
+        f'<rect x="-15" y="-175" width="30" height="145" rx="2" fill="{body}"/>'
+        f'<path d="M-15 -175C-15 -200 -6 -217 0 -225C6 -217 15 -200 15 -175Z" fill="{body}"/>'
         f'<rect x="-15" y="-110" width="30" height="5" fill="{APERTURE}" fill-opacity=".65"/>'
-        f'<rect x="-15" y="-156" width="30" height="10" fill="{GLINT}"/>'
+        '<path d="M-15 -156H15" stroke="#26b8df" stroke-width="8"/>'
+        '<path d="M-15 -147H15" stroke="#fffbe4" stroke-width="8"/>'
+        '<path d="M-15 -138H15" stroke="#38a779" stroke-width="8"/>'
         f'<path d="M-15 -68L-32 -24L-15 -36ZM15 -68L32 -24L15 -36Z" fill="{SPACE_MUTE}"/>'
     )
 
@@ -107,54 +109,62 @@ def flame(cls, length=52, width=12, horizontal=False):
     return f'<g class="{cls}"><path d="{d1}" fill="{AMBER}"/><path d="{d2}" fill="#fff2cc"/></g>'
 
 
-# ───────────────────────────── console (dark flight manifest) ─────────────────────────────
 def console():
-    c = Canvas(W, 344, "console")
-    sheet(c, grid=True, marks=False)
+    """First light, a simulated flight. Reuse the skyline and the stage-one rocket."""
+    from skyline import sky, mountains
 
-    c.text(44, 68, "Launch a CubeSat", 38, INK, 700, "display", track=-16)
-    c.text(44, 102, "A branching 4-stage mission right on this page. Launch, deploy, then aim at a real New Tashkent site.", 19, INK2, 500)
+    c = Canvas(W, 390, "console")
+    sky(c)
+    mountains(c)
+    c.add_def("""
+    <linearGradient id="rocket">
+      <stop stop-color="#ffd67a"/><stop offset=".15" stop-color="#fffbe1"/>
+      <stop offset=".48" stop-color="#e0ecff"/><stop offset=".73" stop-color="#8da8d8"/>
+      <stop offset="1" stop-color="#425889"/>
+    </linearGradient>
+    <pattern id="truss" width="44" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 0L44 32M0 32L44 0M0 1H44" stroke="#101832" stroke-width="5"/>
+    </pattern>
+    """)
+    c.add("""
+    <g transform="translate(1060 73)">
+      <rect width="44" height="276" fill="url(#truss)"/>
+      <path d="M0 276V0H44V276M27 3V-33M-43 43H57M-43 138H57M-43 214H57" fill="none" stroke="#101832" stroke-width="7"/>
+      <path d="M-4 7V266M-44 39H-2M-44 134H-2M-44 210H-2" stroke="#f7aa5e" stroke-width="2"/>
+      <circle class="lamp" cx="27" cy="-34" r="4.5" fill="#ff705d"/>
+    </g>
+    <g transform="translate(1004 337) scale(1.34)">
+    """ + rocket_vertical("url(#rocket)") + """
+      <path d="M-15 -176H15M-15 -164H15" stroke="#102448" stroke-width="5"/>
+      <path d="M-14 -95V-34" stroke="#ffba68" stroke-width="3"/>
+    </g>
+    <path d="M762 364V318H820V329H949L965 313H1060L1080 325H1101V340H1198V387H762Z" fill="#0c132c"/>
+    """)
+    rng = random.Random(1215)
+    for i, (y, color) in enumerate(((368, "#c995a0"), (388, "#f5b890"))):
+        c.add(f'<g class="vapour{i}" fill="{color}" opacity=".86">')
+        for x in range(724, 1240, 26):
+            r = rng.randrange(18, 37) + 32 * max(0, 1 - abs(x - 1004) / 150)
+            c.add(f'<circle cx="{x}" cy="{y}" r="{r:.0f}"/>')
+        c.add('</g>')
+    c.add("""
+    <path d="M0 322L207 337L361 329L611 344L660 337L911 364L1224 340L1280 330V390H0Z" fill="#08132a"/>
+    <path d="M0 332L202 346L318 340L657 354L871 368L1200 352L1280 341"
+      stroke="#f6a360" stroke-width="3" stroke-dasharray="4 8 2 17 1 4 4 8 5 37" fill="none"/>
+    """)
+    c.text(64, 169, "First light", 105, INK, 700, "display", track=-28)
+    c.text(70, 228, "3U CubeSat  /  520 km orbit", 30, "#ffdaac", 600, "mono")
+    c.save("launch-console.svg", """
+    @media (prefers-reduced-motion:no-preference) {
+      .lamp {animation:beacon 3s ease-in infinite}
+      .vapour0 {animation:vent 14s ease-in-out infinite}
+      .vapour1 {animation:vent 10s ease-in-out -5s infinite reverse}
+    }
+    @keyframes beacon {50%{opacity:.25}}
+    @keyframes vent {50%{transform:translate(-36px,11px)}}
+    """, "First light", "A rocket on the launch pad at dusk. Simulated 3U CubeSat flight to 520 km.")
 
-    # Pitch-black countdown aperture stamp top-right
-    c.add(f'<rect x="{W-200}" y="28" width="156" height="68" rx="2" fill="{APERTURE}" stroke="{BORDER}" stroke-width="1.5"/>')
-    c.add('<g class="blink">')
-    c.text(W - 122, 76, "T-10", 42, GLINT, 700, "mono", anchor="middle")
-    c.add("</g>")
 
-    c.add(f'<path d="M0 128H{W}" stroke="{BORDER}" stroke-width="1.5"/>')
-
-    xs = [132 + i * 338 for i in range(4)]
-    c.add(f'<path d="M{xs[0]} 202H{xs[-1]}" stroke="{BORDER}" stroke-width="2" stroke-dasharray="7 6" class="march"/>')
-    subs = ["Pad 1 · UZ", "MECO / SECO", "3U deploy", "3 real targets"]
-    for i, (x, name, sub) in enumerate(zip(xs, STAGES, subs)):
-        stroke = AMBER if i == 0 else (GLINT if i == 3 else BORDER)
-        fill = APERTURE if i in (0, 3) else PAPER2
-        fg = AMBER if i == 0 else (GLINT if i == 3 else INK2)
-        c.add(f'<circle cx="{x}" cy="202" r="24" fill="{fill}" stroke="{stroke}" stroke-width="2.2"/>')
-        c.text(x, 210, str(i + 1), 21, fg, 700, "display", anchor="middle")
-        c.text(x, 256, name, 19, INK, 700, "display", anchor="middle")
-        c.text(x, 280, sub, 14, AMBER if i == 0 else (GLINT if i == 3 else INK3), 600, "mono", anchor="middle")
-
-    c.add(f'<rect x="2" y="302" width="{W-4}" height="40" fill="{PAPER2}"/>')
-    c.add(f'<path d="M0 302H{W}" stroke="{BORDER}" stroke-width="1.4"/>')
-    c.text(44, 327, "READY ON PAD 1  ·  OPEN STAGE 1 BELOW TO IGNITE ENGINES", 14, AMBER, 600, "mono")
-    c.text(W - 44, 327, "41.2995° N   69.2401° E", 14, INK3, 600, "mono", anchor="end")
-    c.reg_marks(m=15, sz=4.5, col="#3b4b63")
-
-    css = (
-        ".blink{animation:bl 1.1s steps(1) infinite}@keyframes bl{50%{opacity:.28}}"
-        ".march{animation:mr 1.2s linear infinite}@keyframes mr{to{stroke-dashoffset:-13}}"
-        "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
-    )
-    c.save(
-        "launch-console.svg",
-        css,
-        "Launch a CubeSat",
-        "A dark COSMONOVA flight manifest console for a branching 4-stage CubeSat launch mission with three real New Tashkent targets.",
-    )
-
-
-# ───────────────────────────── stage 1: liftoff ─────────────────────────────
 def stage1():
     c = Canvas(W, H, "s1")
     sheet(c, marks=False)
@@ -319,23 +329,23 @@ def stage3():
 # ───────────────────────────── stage 4: 3 selectable New Tashkent targets ─────────────────────────────
 TARGETS = [
     (
-        "launch-4-stadium.svg",
-        "CHG-0012",
-        "Target A — New Stadium",
-        [
-            "In August 2023 this plot was bare earth.",
-            "By August 2025 an entire stadium stood",
-            "here, and our pipeline outlined it in red.",
-        ],
-    ),
-    (
         "launch-4-complex.svg",
         "CHG-0009",
-        "Target B — Sports Complex",
+        "Target A — Sports Complex",
         [
             "Open ground in 2023 along the corridor.",
             "By 2025 a large blue-roofed arena complex",
             "and surrounding halls triggered Tier A.",
+        ],
+    ),
+    (
+        "launch-4-stadium.svg",
+        "CHG-0012",
+        "Target B — New Stadium",
+        [
+            "In August 2023 this plot was bare earth.",
+            "By August 2025 an entire stadium stood",
+            "here, and our pipeline outlined it in red.",
         ],
     ),
     (

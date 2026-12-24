@@ -1,22 +1,25 @@
 <!-- Edit scripts/README.template.md and run scripts/build.py to regenerate this file. -->
 
 <p align="center">
-  <a href="#launch-a-cubesat"><img src="./assets/tashkent.svg?v=d1422cfc" width="100%" alt="Abdulbosit · Tashkent, Uzbekistan. A satellite passes over the city at dusk. Jump to the CubeSat launch game." /></a>
+  <a href="#launch-a-cubesat">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/tashkent-night.svg?v=d5ac00cc">
+      <img src="./assets/tashkent.svg?v=df1ef763" width="100%" alt="Abdulbosit in Tashkent, Uzbekistan. A satellite signals the TV tower. Jump to the CubeSat game.">
+    </picture>
+  </a>
 </p>
 
-**Salom!** I’m Abdulbosit. I use satellite images to map changes in New Tashkent. One day I want to launch a CubeSat from Uzbekistan.
+**Salom!** I’m Abdulbosit. I build AI tools, map New Tashkent from space and dream of launching a CubeSat from Uzbekistan.
 
-[VibeStudio demo](https://cdn.jsdelivr.net/gh/Abdulbosit1215/VibeStudio@a2a7388262b209b8386deb4eecfa02d9e8786b2a/.github/assets/vibestudio-demo.mp4) · [Tashkent map](./assets/src/top-sites.geojson) · [Launch game](#launch-a-cubesat)
+[VibeStudio demo](https://cdn.jsdelivr.net/gh/Abdulbosit1215/VibeStudio@a2a7388262b209b8386deb4eecfa02d9e8786b2a/.github/assets/vibestudio-demo.mp4) · [Image quiz](#cosmonova) · [Launch game](#launch-a-cubesat)
 
-## Three projects to explore
+## [VibeStudio](https://github.com/Abdulbosit1215/VibeStudio)
 
-### [VibeStudio](https://github.com/Abdulbosit1215/VibeStudio)
+I built VibeStudio so I can point to a button or video frame and show my coding agent what to fix. When I pin a button, the agent gets a screenshot, CSS selector and styles over MCP.
 
-I built VibeStudio so I could point at a button on a live page and tell my coding agent “make this one amber.” It sends the agent a screenshot, the CSS selector and the current styles over MCP.
+[![Illustrated example of a VibeStudio pin changing a blue Launch button to amber. Watch the 68-second demo.](./assets/feedback.svg?v=04df8ca6)](https://cdn.jsdelivr.net/gh/Abdulbosit1215/VibeStudio@a2a7388262b209b8386deb4eecfa02d9e8786b2a/.github/assets/vibestudio-demo.mp4)
 
-[Install VibeStudio](https://github.com/Abdulbosit1215/VibeStudio#install) · [Latest release](https://github.com/Abdulbosit1215/VibeStudio/releases/latest)
-
-[![Illustrated example of a VibeStudio pin changing a blue Launch button to amber. Watch the 68-second demo.](./assets/feedback.svg?v=644a3f25)](https://cdn.jsdelivr.net/gh/Abdulbosit1215/VibeStudio@a2a7388262b209b8386deb4eecfa02d9e8786b2a/.github/assets/vibestudio-demo.mp4)
+[Watch 68s demo](https://cdn.jsdelivr.net/gh/Abdulbosit1215/VibeStudio@a2a7388262b209b8386deb4eecfa02d9e8786b2a/.github/assets/vibestudio-demo.mp4) · [Install](https://github.com/Abdulbosit1215/VibeStudio#install) · [Latest release](https://github.com/Abdulbosit1215/VibeStudio/releases/latest)
 
 <details>
 <summary>See the editor and try it locally</summary>
@@ -34,13 +37,24 @@ vibestudio open .
 
 </details>
 
-### [COSMONOVA](https://github.com/Abdulbosit1215/cosmonova-construction-review)
+## [COSMONOVA](https://github.com/Abdulbosit1215/cosmonova-construction-review)
 
 I led our team in Uzspace Challenge 2. We compared Sentinel-2 images from 2023 and 2025 across **527 km²** of New Tashkent and ranked **1,985 sites** for planners to review.
 
-[Find the stadium on the map](./assets/src/top-sites.geojson) · [View the ranked sites (CSV)](https://github.com/Abdulbosit1215/cosmonova-construction-review/blob/main/outputs/review_queue.csv)
+**Which image shows the stadium?** Which red outline covers the most ground?
+
+![Three Sentinel-2 views of New Tashkent. A has a cluster of dark roofs, B has a white oval around a green field and C has a group of new buildings.](./assets/spot-the-stadium.svg?v=2dfa4db3)
+
+<sub>Contains modified Copernicus Sentinel data (August 2025). Red outlines mark detected changes.</sub>
+
+<details>
+<summary>See the answers and compare both years</summary>
+
+**B** is the stadium. The white oval surrounds the pitch. **A** has the largest detected change at **4.57 hectares**, followed by C at 4.17 and B at 2.17.
 
 [![Four views of New Tashkent changing between August 2023 and August 2025. A stadium appears in the first image. Open the map of 12 sites.](./assets/site-swipes.svg?v=63c75abf)](./assets/src/top-sites.geojson)
+
+</details>
 
 <details>
 <summary>How well did the ranking work?</summary>
@@ -53,11 +67,15 @@ An AI review of the [top 20 sites](https://github.com/Abdulbosit1215/cosmonova-c
 
 </details>
 
-### [Hybrid SVG Video](https://github.com/Abdulbosit1215/Hybrid-SVG-VIDEO)
+[Map of 12 sites](./assets/src/top-sites.geojson) · [All 1,985 sites (CSV)](https://github.com/Abdulbosit1215/cosmonova-construction-review/blob/main/outputs/review_queue.csv)
 
-Smoothing an animation can warp the letters along with the background. I split the render into two layers so RIFE smooths the SVG motion while the text renders separately at **60 fps**.
+## [Hybrid SVG Video](https://github.com/Abdulbosit1215/Hybrid-SVG-VIDEO)
 
-[Watch the side-by-side comparison](https://github.com/Abdulbosit1215/Hybrid-SVG-VIDEO/blob/main/assets/hero_comparison.gif) · [Explore the demo scene](https://github.com/Abdulbosit1215/Hybrid-SVG-VIDEO/tree/main/examples/demo_scene)
+I use RIFE to smooth SVG motion and render the text separately at **60 fps** so moving letters stay sharp.
+
+[![Illustration of the two layers. An animated mountain scene and the title ORBIT combine in the last frame. Open the actual comparison.](./assets/layers.svg?v=ae5db5e5)](https://github.com/Abdulbosit1215/Hybrid-SVG-VIDEO/blob/main/assets/hero_comparison.gif)
+
+[Compare the renders](https://github.com/Abdulbosit1215/Hybrid-SVG-VIDEO/blob/main/assets/hero_comparison.gif) · [Explore the scene](https://github.com/Abdulbosit1215/Hybrid-SVG-VIDEO/tree/main/examples/demo_scene)
 
 <details>
 <summary>Which renderer was faster?</summary>
@@ -68,11 +86,20 @@ On a GTX 1650, rendering a three-second 1080p clip took **28.64 seconds** at nat
 
 </details>
 
-## What I build in the workshop
+## On my workbench
 
 My team and I built a carbon-fibre car shell for the Shell Eco-marathon. I’m now working on a CNC machine called **MyCNC** and two tools for 3D printing, **PRINTCHI** and **Smart Spool**.
 
-[ESP32-S hardware references](https://github.com/Abdulbosit1215/ESP32-s) · [Rotate my CubeSat concept](./assets/cubesat.stl)
+[ESP32-S references](https://github.com/Abdulbosit1215/ESP32-s) · [3D CubeSat concept](./assets/cubesat.stl)
+
+<details>
+<summary>Three smaller projects you can explore</summary>
+
+- [ScreenShot](https://github.com/Abdulbosit1215/ScreenShot) captures web pages with Playwright and Chromium.
+- [Simple Delivery Bot](https://github.com/Abdulbosit1215/Simple-Delivery-Bot) takes delivery orders in Uzbek on Telegram.
+- [Wiki Bot](https://github.com/Abdulbosit1215/Wiki_bot) looks up Wikipedia articles from a Telegram chat.
+
+</details>
 
 <details>
 <summary>My flight plan, tools and references</summary>
@@ -89,14 +116,14 @@ My team and I built a carbon-fibre car shell for the Shell Eco-marathon. I’m n
 
 ## Launch a CubeSat
 
-Open each stage of this simulated flight, then choose a site to photograph. The images come from Sentinel-2.
+Your mission is to photograph New Tashkent from orbit. Open each stage of this simulated flight, pick a site from the quiz and decode the last transmission to collect your patch.
 
-![Four stages from liftoff to the first image of New Tashkent.](./assets/launch-console.svg?v=543c447d)
+![First light. A rocket waits at the launch pad for a simulated flight to a 520 km orbit.](./assets/launch-console.svg?v=36a3a131)
 
 <details>
 <summary><b>1 · Ignite the engines</b></summary>
 
-![Liftoff from the simulated launch pad in Uzbekistan.](./assets/launch-1.svg?v=b1e465f3)
+![Liftoff from the simulated launch pad in Uzbekistan.](./assets/launch-1.svg?v=fa0aa8a1)
 
 <details>
 <summary><b>2 · Separate the booster</b> at 68 km</summary>
@@ -111,16 +138,16 @@ Open each stage of this simulated flight, then choose a site to photograph. The 
 **4 · Choose your first image of New Tashkent**
 
 <details>
-<summary>A · Stadium</summary>
+<summary>A · Sports complex</summary>
 
-![A stadium appears on bare ground between 2023 and 2025 at site CHG-0012.](./assets/launch-4-stadium.svg?v=50c24b5c)
+![A cluster of blue roofs appears between 2023 and 2025 at site CHG-0009.](./assets/launch-4-complex.svg?v=97e46672)
 
 </details>
 
 <details>
-<summary>B · Sports complex</summary>
+<summary>B · Stadium</summary>
 
-![A cluster of blue roofs appears between 2023 and 2025 at site CHG-0009.](./assets/launch-4-complex.svg?v=68864040)
+![A stadium appears on bare ground between 2023 and 2025 at site CHG-0012.](./assets/launch-4-stadium.svg?v=d6e41fd6)
 
 </details>
 
@@ -131,7 +158,22 @@ Open each stage of this simulated flight, then choose a site to photograph. The 
 
 </details>
 
-[Find all three sites on the map](./assets/src/top-sites.geojson)
+**One last transmission from Tashkent.** Each group is a letter in Morse code. You saw this word at the top of the page.
+
+`...` `.-` `.-..` `---` `--`
+
+<details>
+<summary>Read the message and collect your mission patch</summary>
+
+**SALOM** means **hello** in Uzbek. Thanks for flying over my city!
+
+<p align="center">
+  <a href="./assets/first-light.svg?v=c16da234"><img src="./assets/first-light.svg?v=c16da234" width="220" alt="First Light mission patch. A rocket rises above the Tashkent TV tower."></a>
+</p>
+
+[Open the patch](./assets/first-light.svg?v=c16da234) · [Find all three sites on the map](./assets/src/top-sites.geojson)
+
+</details>
 
 </details>
 </details>
@@ -151,6 +193,15 @@ flowchart TB
     OBC <--> CAM["Earth observation camera"]
     OBC <--> COM["Radio link to Tashkent"]
 ```
+
+</details>
+
+<details>
+<summary>How I built this README</summary>
+
+Python draws the [skyline](./scripts/skyline.py) and the [launch sequence](./scripts/launch.py) as animated SVGs. Each stage opens with GitHub’s built-in expandable sections.
+
+[Sunset skyline](./assets/tashkent.svg?v=df1ef763) · [Night skyline](./assets/tashkent-night.svg?v=d5ac00cc) · [README template](./scripts/README.template.md) · [Build script](./scripts/build.py)
 
 </details>
 

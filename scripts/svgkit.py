@@ -161,7 +161,8 @@ class Canvas:
             f'<defs>{"".join(self.defs)}</defs>{"<style>" + style + "</style>" if style else ""}'
             f'{"".join(self.body)}</svg>'
         )
-        with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
+        # build.py hashes the on-disk SVG for the README URL. Match Git's line endings.
+        with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(svg)
         print(name, round(len(svg) / 1024), "KB")
 
