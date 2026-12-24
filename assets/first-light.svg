@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t d"><title id="t">First light · Tashkent</title><desc id="d">A souvenir patch from the simulated mission. A rocket arcs above the Tashkent TV tower at sunrise.</desc><defs>
+    <clipPath id="port"><circle cx="256" cy="256" r="164"/></clipPath>
+    <path id="star" d="M0 -17L4 -4L15 0L4 4L0 17L-4 4L-15 0L-4 -4Z"/>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#101c46"/><stop offset=".4" stop-color="#205597"/>
+      <stop offset=".69" stop-color="#56bacc"/><stop offset="1" stop-color="#ffcf72"/>
+    </linearGradient>
+    <path id="d700_9" d="M66 0V700H506V580H198V411H482V291H198V0Z"/><path id="d700_12" d="M66 0V700H198V0Z"/><path id="d700_21" d="M66 0V700H370Q436 700 485 677Q534 654 561 612Q588 570 588 513V501Q588 438 558 399Q528 360 484 342V324Q524 322 546 296Q568 271 568 229V0H436V210Q436 234 424 249Q411 264 382 264H198V0ZM198 384H356Q403 384 430 410Q456 435 456 477V487Q456 529 430 554Q404 580 356 580H198Z"/><path id="d700_22" d="M309 -14Q228 -14 166 15Q104 44 69 98Q34 152 34 228V256H164V228Q164 165 203 134Q242 102 309 102Q377 102 410 129Q444 156 444 198Q444 227 428 245Q411 263 380 274Q348 286 303 296L280 301Q208 317 156 342Q105 366 78 406Q50 446 50 510Q50 574 80 620Q111 665 166 690Q222 714 297 714Q372 714 430 688Q489 663 522 612Q556 562 556 486V456H426V486Q426 526 410 550Q395 575 366 586Q337 598 297 598Q237 598 208 576Q180 553 180 514Q180 488 194 470Q207 452 234 440Q261 428 303 419L326 414Q401 398 456 373Q512 348 543 307Q574 266 574 202Q574 138 542 90Q509 41 450 14Q390 -14 309 -14Z"/><path id="d700_23" d="M228 0V580H24V700H564V580H360V0Z"/><path id="d700_15" d="M66 0V700H198V120H518V0Z"/><path id="d700_10" d="M308 -14Q236 -14 178 18Q119 51 84 114Q50 176 50 266V434Q50 569 126 642Q202 714 332 714Q461 714 532 646Q602 577 602 460V456H472V464Q472 501 456 531Q441 561 410 578Q379 596 332 596Q262 596 222 553Q182 510 182 436V264Q182 191 222 146Q262 102 334 102Q406 102 439 140Q472 178 472 236V246H306V358H602V0H480V67H462Q455 50 440 31Q424 12 393 -1Q362 -14 308 -14Z"/><path id="d700_11" d="M66 0V700H198V411H458V700H590V0H458V291H198V0Z"/><path id="d700_4" d="M18 0 202 700H432L616 0H480L442 154H192L154 0ZM223 276H411L326 617H308Z"/><path id="d700_14" d="M66 0V700H198V422H216L443 700H612L320 355L622 0H448L216 284H198V0Z"/><path id="d700_8" d="M66 0V700H516V580H198V413H488V293H198V120H522V0Z"/><path id="d700_17" d="M66 0V700H317L456 90H474V700H604V0H353L214 610H196V0Z"/></defs>
+    <g transform="translate(256 256)" stroke="#ffc26d">
+      <circle r="246" fill="#081b38" stroke-width="10"/>
+      <circle r="245" fill="none" stroke="#a85527" stroke-width="10" stroke-dasharray="1.6 4" opacity=".75"/>
+      <circle r="231" fill="none" stroke-width="2" stroke-dasharray="5 5"/>
+      <circle r="170" fill="none" stroke-width="4"/>
+    </g>
+    <g clip-path="url(#port)">
+      <rect x="88" y="88" width="336" height="336" fill="url(#sky)"/>
+      <circle cx="268" cy="321" r="90" fill="#ffd079"/>
+      <path d="M146 280H391M107 297H395M120 312H388" stroke="#f78350" stroke-width="7"/>
+      <path d="M54 328L142 269L198 301L226 292L243 306L298 273L321 283L388 251L452 312V423H54Z" fill="#285082"/>
+      <path d="M279 286L298 273L321 283L382 254L354 286L355 278L325 292L299 282Z" fill="#ffd896"/>
+      <path d="M93 315L219 344L297 319L372 295L449 309V436H93Z" fill="#12325a"/>
+      <path d="M342 421Q401 332 315 192Q362 351 268 421Z" fill="#fa7650"/>
+      <path d="M315 192Q383 328 306 424H277Q365 326 315 192Z" fill="#ffd688"/>
+      <g transform="translate(302 170) rotate(-31)">
+        <path d="M-7 27L0 69L7 27Z" fill="#fff4bd"/>
+        <path d="M-9 28V-8Q-9 -28 0 -41Q9 -28 9 -8V28Z" fill="#fff5dd"/>
+        <path d="M-9 3L-22 29L-9 22M9 3L22 29L9 22" fill="#fa7650"/>
+        <circle cy="-9" r="5" fill="#15325c"/>
+      </g>
+      <path d="M119 399L149 350L171 358L189 342L260 364L276 349L310 368L291 432H151Z" fill="#081b38"/>
+      <path d="M207 201L214 303L253 396H235L216 339V398H198V339L179 398H161L200 303Z" fill="#081b38"/>
+      <path d="M207 200V250" stroke="#081b38" stroke-width="5"/>
+      <path d="M196 241H218L215 255H199ZM183 274H231L224 291H190Z" fill="#081b38"/>
+      <path d="M188 279H226M198 247H216" stroke="#ffd88d" stroke-width="4" stroke-dasharray="4 3"/>
+      <circle cx="207" cy="201" r="5" fill="#ff8059"/>
+      <g fill="#fff3d9">
+        <use href="#star" transform="translate(173 183) scale(.56)"/>
+        <use href="#star" transform="translate(231 147) scale(.82)"/>
+        <use href="#star" transform="translate(145 232) scale(.35)"/>
+        <use href="#star" transform="translate(352 209) scale(.43)"/>
+        <use href="#star" transform="translate(255 211) scale(.31)"/>
+      </g>
+    </g>
+    <use href="#star" transform="translate(56 256) scale(1.14)" fill="#ffbb67"/>
+    <use href="#star" transform="translate(456 256) scale(1.14)" fill="#ffbb67"/>
+    <g transform="translate(256 256) rotate(-46.50) translate(0 -200)"><g transform="translate(-9.61 13.00) scale(0.03600 -0.03600)" fill="#fff1d2"><use href="#d700_9" x="0"/></g></g><g transform="translate(256 256) rotate(-37.20) translate(0 -200)"><g transform="translate(-4.75 13.00) scale(0.03600 -0.03600)" fill="#fff1d2"><use href="#d700_12" x="0"/></g></g><g transform="translate(256 256) rotate(-27.90) translate(0 -200)"><g transform="translate(-11.38 13.00) scale(0.03600 -0.03600)" fill="#fff1d2"><use href="#d700_21" x="0"/></g></g><g transform="translate(256 256) rotate(-18.60) translate(0 -200)"><g transform="translate(-10.91 13.00) scale(0.03600 -0.03600)" fill="#fff1d2"><use href="#d700_22" x="0"/></g></g><g transform="translate(256 256) rotate(-9.30) translate(0 -200)"><g transform="translate(-10.58 13.00) scale(0.03600 -0.03600)" fill="#fff1d2"><use href="#d700_23" x="0"/></g></g><g transform="translate(256 256) rotate(0.00) translate(0 -200)"><g transform="translate(-4.57 13.00) scale(0.03600 -0.03600)" fill="#fff1d2"></g></g><g transform="translate(256 256) rotate(9.30) translate(0 -200)"><g transform="translate(-9.76 13.00) scale(0.03600 -0.03600)" fill="#fff1d2"><use href="#d700_15" x="0"/></g></g><g transform="translate(256 256) rotate(18.60) translate(0 -200)"><g transform="translate(-4.75 13.00) scale(0.03600 -0.03600)" fill="#fff1d2"><use href="#d700_12" x="0"/></g></g><g transform="translate(256 256) rotate(27.90) translate(0 -200)"><g transform="translate(-11.92 13.00) scale(0.03600 -0.03600)" fill="#fff1d2"><use href="#d700_10" x="0"/></g></g><g transform="translate(256 256) rotate(37.20) translate(0 -200)"><g transform="translate(-11.81 13.00) scale(0.03600 -0.03600)" fill="#fff1d2"><use href="#d700_11" x="0"/></g></g><g transform="translate(256 256) rotate(46.50) translate(0 -200)"><g transform="translate(-10.58 13.00) scale(0.03600 -0.03600)" fill="#fff1d2"><use href="#d700_23" x="0"/></g></g><g transform="translate(256 256) rotate(37.80) translate(0 200)"><g transform="translate(-10.58 13.00) scale(0.03600 -0.03600)" fill="#fff1d2"><use href="#d700_23" x="0"/></g></g><g transform="translate(256 256) rotate(27.00) translate(0 200)"><g transform="translate(-11.41 13.00) scale(0.03600 -0.03600)" fill="#fff1d2"><use href="#d700_4" x="0"/></g></g><g transform="translate(256 256) rotate(16.20) translate(0 200)"><g transform="translate(-10.91 13.00) scale(0.03600 -0.03600)" fill="#fff1d2"><use href="#d700_22" x="0"/></g></g><g transform="translate(256 256) rotate(5.40) translate(0 200)"><g transform="translate(-11.81 13.00) scale(0.03600 -0.03600)" fill="#fff1d2"><use href="#d700_11" x="0"/></g></g><g transform="translate(256 256) rotate(-5.40) translate(0 200)"><g transform="translate(-11.27 13.00) scale(0.03600 -0.03600)" fill="#fff1d2"><use href="#d700_14" x="0"/></g></g><g transform="translate(256 256) rotate(-16.20) translate(0 200)"><g transform="translate(-9.97 13.00) scale(0.03600 -0.03600)" fill="#fff1d2"><use href="#d700_8" x="0"/></g></g><g transform="translate(256 256) rotate(-27.00) translate(0 200)"><g transform="translate(-12.06 13.00) scale(0.03600 -0.03600)" fill="#fff1d2"><use href="#d700_17" x="0"/></g></g><g transform="translate(256 256) rotate(-37.80) translate(0 200)"><g transform="translate(-10.58 13.00) scale(0.03600 -0.03600)" fill="#fff1d2"><use href="#d700_23" x="0"/></g></g></svg>

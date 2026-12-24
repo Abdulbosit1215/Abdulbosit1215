@@ -15,6 +15,7 @@ from svgkit import *
 import cards
 import launch
 import skyline
+import showcase
 
 ROOT = os.path.join(HERE, "..")
 
@@ -779,6 +780,7 @@ def readme():
 
 if __name__ == "__main__":
     skyline.tashkent()
+    skyline.night()
     hero()
     flight()
     tile_orbit()
@@ -788,6 +790,9 @@ if __name__ == "__main__":
     cards.feedback_demo()
     cards.card_vibe()
     site_swipes()
+    showcase.targets([site for _, site, _, _ in launch.TARGETS])
+    showcase.layers()
+    showcase.patch()
     cubesat_blueprint()
     launch.build()
     signal_console()

@@ -214,17 +214,110 @@ MOTION = """
 """
 
 
+def nameplate(c):
+    c.text(60, 172, "Abdulbosit", 128, INK, 700, "display", track=-34)
+    c.add('<g transform="translate(79 220)" stroke="#ffbd7a" stroke-width="3" fill="none">'
+          '<circle r="12"/><path d="M-18 0H-8M8 0H18M0 -18V-8M0 8V18"/></g>')
+    c.text(112, 229, "TASHKENT, UZBEKISTAN", 26, "#dbedff", 600, "mono", track=74)
+
+
 def tashkent():
     c = Canvas(WIDTH, HEIGHT, "tashkent")
     sky(c)
     mountains(c)
     skyline(c)
     satellite(c)
-    c.text(60, 172, "Abdulbosit", 128, INK, 700, "display", track=-34)
-    c.add('<g transform="translate(79 220)" stroke="#ffbd7a" stroke-width="3" fill="none">'
-          '<circle r="12"/><path d="M-18 0H-8M8 0H18M0 -18V-8M0 8V18"/></g>')
-    c.text(112, 229, "TASHKENT, UZBEKISTAN", 26, "#dbedff", 600, "mono", track=74)
+    nameplate(c)
     c.save(
         "tashkent.svg", MOTION, "Abdulbosit · Tashkent, Uzbekistan",
         "An imagined CubeSat sends a signal to the Tashkent TV Tower at sunset.",
     )
+
+
+def night():
+    """A second exposure of the same skyline for dark mode."""
+    c = Canvas(WIDTH, HEIGHT, "tashkent-night")
+    c.add_def("""
+    <linearGradient id="midnight" x2=".12" y2="1">
+      <stop stop-color="#03081b"/><stop offset=".5" stop-color="#0a2456"/>
+      <stop offset=".72" stop-color="#254891"/><stop offset="1" stop-color="#99648d"/>
+    </linearGradient>
+    <radialGradient id="moonlight">
+      <stop stop-color="#76eaff" stop-opacity=".78"/>
+      <stop offset=".22" stop-color="#3dc8ee" stop-opacity=".4"/>
+      <stop offset=".64" stop-color="#3b8bdf" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#427de6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lunar" x2=".7" y2="1">
+      <stop stop-color="#a5ebff"/><stop offset="1" stop-color="#fcfff3"/>
+    </linearGradient>
+    <linearGradient id="way" x2="0" y2="1">
+      <stop stop-color="#597cfc" stop-opacity="0"/>
+      <stop offset=".46" stop-color="#7185ed" stop-opacity=".16"/>
+      <stop offset=".62" stop-color="#9bbefd" stop-opacity=".21"/>
+      <stop offset="1" stop-color="#865aff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="arc">
+      <stop stop-color="#c6e6ff" stop-opacity="0"/><stop offset=".65" stop-color="#defaff"/>
+      <stop offset="1" stop-color="#81d9ff" stop-opacity=".25"/>
+    </linearGradient>
+    <path id="spark" d="M0 -10L1.6 -1.6L8 0L1.6 1.6L0 10L-1.6 1.6L-8 0L-1.6 -1.6Z"/>
+    """)
+    c.add("""
+    <rect width="1280" height="408" fill="url(#midnight)"/>
+    <ellipse cx="892" cy="197" rx="390" ry="308" fill="url(#moonlight)"/>
+    <rect x="40" y="85" width="1340" height="141" transform="rotate(-29 713 153)" fill="url(#way)"/>
+    """)
+    rng = random.Random(1215)
+    for size, count, alpha in [(1.35, 580, .58), (2, 180, .92), (3.4, 27, 1)]:
+        stars = []
+        for i in range(count):
+            x = rng.randrange(WIDTH)
+            y = int(rng.gauss(153 - .56*(x-713), 35)) if i % 2 else rng.randrange(308)
+            if not 0 < y < 315 or (49 < x < 684 and 66 < y < 246):
+                continue
+            stars.append(f"M{x} {y}h.01")
+        c.add(f'<path d="{"".join(stars)}" stroke="#d8f2ff" stroke-linecap="round" '
+              f'stroke-width="{size}" opacity="{alpha}"/>')
+    for i, (x, y, scale) in enumerate([(68,50,.75),(369,51,.6),(666,66,.85),
+                                        (734,35,1),(852,114,.72),(1211,62,.9),(1248,201,.6)]):
+        c.add(f'<use class="star{i%2}" href="#spark" transform="translate({x} {y}) scale({scale})" fill="#e4faff"/>')
+    c.add("""
+    <path d="M518 295Q902 54 1300 100" stroke="url(#arc)" stroke-width="1.8" fill="none"/>
+    <path d="M521 303Q905 62 1303 108" stroke="url(#arc)" stroke-width="2" stroke-dasharray="2 10" fill="none"/>
+    <path class="meteor" d="M0 0l96 -35" stroke="url(#arc)" stroke-width="2" transform="translate(550 70)"/>
+    <g transform="translate(894 236) rotate(-32)">
+      <path d="M14 -54A56 56 0 1 0 49 27A51 51 0 0 1 14 -54Z" fill="url(#lunar)"/>
+    </g>
+    <use href="#spark" transform="translate(914 216) scale(1.38)" fill="#efffff"/>
+    <use href="#spark" transform="translate(893 192) scale(.56)" fill="#efffff"/>
+    <use href="#spark" transform="translate(943 202) scale(.5)" fill="#efffff"/>
+    """)
+    mountains(c)
+    c.add('<rect width="1280" y="0" height="408" fill="#071434" opacity=".14"/>')
+    skyline(c)
+    # A matching receiver in the foreground. The feed horn points at the satellite.
+    c.add("""
+    <g transform="translate(1222 331)" stroke-linejoin="round">
+      <path d="M-29 68L-7 5H7L29 68M-26 59L16 40L-12 24L8 10M26 59L-16 40L12 24L-8 10"
+        stroke="#050d22" stroke-width="7" fill="none"/>
+      <g transform="rotate(-39)">
+        <path d="M-58 -23Q0 39 58 -23Z" fill="#050d22" stroke="#050d22" stroke-width="3"/>
+        <path d="M-58 -23Q0 -7 58 -23M-46 -23L0 -68L46 -23M0 -67V-16"
+          fill="none" stroke="#101f41" stroke-width="4"/>
+        <path d="M-58 -25Q0 -9 58 -25M-45 -25L0 -69L45 -25" fill="none" stroke="#92dbff" stroke-width="1.8"/>
+        <rect x="-6" y="-75" width="12" height="13" rx="2" fill="#101e39"/>
+        <circle cy="-75" r="3" fill="#ffc291"/>
+      </g>
+    </g>
+    """)
+    satellite(c)
+    nameplate(c)
+    c.save("tashkent-night.svg", MOTION + """
+    @media (prefers-reduced-motion:no-preference) {
+      .star0,.star1 {animation:twinkle 5s ease-in-out infinite}
+      .star1 {animation-delay:-2s}
+    }
+    @keyframes twinkle {50%{opacity:.32}}
+    """, "Abdulbosit · Tashkent at night",
+           "An imagined CubeSat passes over the TV tower, a rooftop dish and the lights of Tashkent.")
