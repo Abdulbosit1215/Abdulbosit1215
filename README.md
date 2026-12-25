@@ -11,17 +11,17 @@
 
 **Salom!** I’m Abdulbosit. I build tools for AI coding agents and map how New Tashkent is growing. One day I want to photograph my city from a CubeSat built in Uzbekistan.
 
-**[Portfolio ↗](https://abdulbosit1215.github.io/)** · [First Light](https://abdulbosit1215.github.io/#flight-B) · [Project log](https://abdulbosit1215.github.io/#activity) · [Résumé](https://abdulbosit1215.github.io/assets/Abdulbosit-Resume.pdf) · [Get in touch](#lets-build-together)
+**[Portfolio ↗](https://abdulbosit1215.github.io/)** · [Play First Light](https://abdulbosit1215.github.io/#first-light) · [My story](https://abdulbosit1215.github.io/#about) · [Résumé](https://abdulbosit1215.github.io/assets/Abdulbosit-Resume.pdf) · [Say salom on GitHub](https://github.com/Abdulbosit1215/abdulbosit1215.github.io/discussions/3)
 
 ## What I build
 
 **[VibeStudio](https://github.com/Abdulbosit1215/VibeStudio)** lets you point at a page or video frame and show a coding agent what to fix. [Try a feedback pin](https://abdulbosit1215.github.io/#vibestudio) · [Install](https://github.com/Abdulbosit1215/VibeStudio#install)
 
-**[COSMONOVA](https://github.com/Abdulbosit1215/cosmonova-construction-review)** is our Sentinel-2 study of 527 km² in New Tashkent. I led the team that ranked 1,985 sites for review. [Explore the map](https://frontend-amber-beta-80.vercel.app/) · [Compare the stadium](https://abdulbosit1215.github.io/#site-0012)
+**[COSMONOVA](https://github.com/Abdulbosit1215/cosmonova-construction-review)** is our Sentinel-2 study of 527 km² in New Tashkent. I led the team that ranked 1,985 sites for review. [Explore the map](https://frontend-amber-beta-80.vercel.app/) · [Compare 2023 and 2025](https://abdulbosit1215.github.io/#cosmonova)
 
 **[Hybrid SVG Video](https://github.com/Abdulbosit1215/Hybrid-SVG-VIDEO)** keeps moving letters sharp by drawing type separately at 60 fps. [Toggle the layers](https://abdulbosit1215.github.io/#hybrid) · [See the benchmark](https://abdulbosit1215.github.io/#timings)
 
-[My workshop](https://abdulbosit1215.github.io/#workshop) · [Engineering notes and image quiz](./PROJECTS.md) · [Weekly project activity](./activity/README.md)
+[My workshop](https://abdulbosit1215.github.io/#workshop) · [Engineering notes and image quiz](./PROJECTS.md) · [Project log](https://abdulbosit1215.github.io/#activity)
 
 <details>
 <summary>Recent releases and npm downloads</summary>
@@ -32,7 +32,7 @@
 
 ## Launch a CubeSat
 
-Fly the simulated mission here, or [open the CubeSat camera](https://abdulbosit1215.github.io/#flight-B) and spot what changed in real Sentinel-2 images of my city.
+Open each stage below to fly a simulated mission over my city. Already in orbit? [Pick a target in First Light](https://abdulbosit1215.github.io/#first-light).
 
 ![First light. A rocket waits at the launch pad for a simulated flight to a 520 km orbit.](./assets/launch-console.svg?v=36a3a131)
 
@@ -51,32 +51,46 @@ Fly the simulated mission here, or [open the CubeSat camera](https://abdulbosit1
 
 ![The CubeSat unfolds its solar panels in orbit.](./assets/launch-3.svg?v=5d350e94)
 
-**4 · Choose your first image of New Tashkent**
+**4 · Which part of New Tashkent changed the most?**
+
+These three views are from August 2023. Pick a target to play **First Light**, slide between years and see what appeared by August 2025.
+
+| [Target A](https://abdulbosit1215.github.io/#flight-A) | [Target B](https://abdulbosit1215.github.io/#flight-B) | [Target C](https://abdulbosit1215.github.io/#flight-C) |
+| :---: | :---: | :---: |
+| [![A triangular plot between two roads in 2023.](./assets/src/sites/CHG-0009-2023.jpg)](https://abdulbosit1215.github.io/#flight-A) | [![A pale oval on a sandy plot in 2023.](./assets/src/sites/CHG-0012-2023.jpg)](https://abdulbosit1215.github.io/#flight-B) | [![A small roundabout near a row of houses in 2023.](./assets/src/sites/CHG-0003-2023.jpg)](https://abdulbosit1215.github.io/#flight-C) |
+
+<sub>Contains modified Copernicus Sentinel data (2023 and 2025). Areas below measure the change COSMONOVA detected.</sub>
 
 <details>
-<summary>A · Sports complex</summary>
+<summary>A · Reveal the 2025 image</summary>
+
+**Blue roofs** appeared at the sports complex. At **4.57 hectares**, this was the largest change of the three.
 
 ![A cluster of blue roofs appears between 2023 and 2025 at site CHG-0009.](./assets/launch-4-complex.svg?v=97e46672)
 
-[Continue at target A in First Light](https://abdulbosit1215.github.io/#flight-A)
+[Compare both years at target A](https://abdulbosit1215.github.io/#flight-A)
 
 </details>
 
 <details>
-<summary>B · Stadium</summary>
+<summary>B · Reveal the 2025 image</summary>
+
+The faint oval became a **stadium** with a green pitch. COSMONOVA flagged **2.17 hectares** here.
 
 ![A stadium appears on bare ground between 2023 and 2025 at site CHG-0012.](./assets/launch-4-stadium.svg?v=d6e41fd6)
 
-[Continue at target B in First Light](https://abdulbosit1215.github.io/#flight-B)
+[Compare both years at target B](https://abdulbosit1215.github.io/#flight-B)
 
 </details>
 
 <details>
-<summary>C · City block</summary>
+<summary>C · Reveal the 2025 image</summary>
+
+A new **city block** took shape beside the roundabout. The flagged area covers **4.17 hectares**.
 
 ![New building footprints appear between 2023 and 2025 at site CHG-0003.](./assets/launch-4-block.svg?v=948a9cfb)
 
-[Continue at target C in First Light](https://abdulbosit1215.github.io/#flight-C)
+[Compare both years at target C](https://abdulbosit1215.github.io/#flight-C)
 
 </details>
 
@@ -103,4 +117,4 @@ Fly the simulated mission here, or [open the CubeSat camera](https://abdulbosit1
 
 ## Let’s build together
 
-Testing an agent, checking satellite imagery or building hardware? [Talk to me on GitHub Discussions](https://github.com/Abdulbosit1215/abdulbosit1215.github.io/discussions).
+What are you building? [Tell me in GitHub Discussions](https://github.com/Abdulbosit1215/abdulbosit1215.github.io/discussions/3). If you tried a demo, I’d love to hear what you expected and what happened.

@@ -108,9 +108,9 @@ My team and I built a carbon-fibre car shell for the Shell Eco-marathon. I’m n
 <details>
 <summary>Three smaller projects you can explore</summary>
 
-- [ScreenShot](https://github.com/Abdulbosit1215/ScreenShot) captures web pages with Playwright and Chromium.
-- [Simple Delivery Bot](https://github.com/Abdulbosit1215/Simple-Delivery-Bot) takes delivery orders in Uzbek on Telegram.
-- [Wiki Bot](https://github.com/Abdulbosit1215/Wiki_bot) looks up Wikipedia articles from a Telegram chat.
+- [ScreenShot](https://github.com/Abdulbosit1215/ScreenShot) captured [my entire portfolio in one PNG](https://github.com/Abdulbosit1215/ScreenShot/blob/main/docs/portfolio.png) using Playwright and Chromium.
+- [Simple Delivery Bot](https://github.com/Abdulbosit1215/Simple-Delivery-Bot#try-the-menu) lets you browse a Telegram menu in Uzbek, Russian or English.
+- [Wiki Bot](https://github.com/Abdulbosit1215/Wiki_bot) gives you a short Wikipedia summary in Telegram. Try the Uzbek edition with `Toshkent`.
 
 </details>
 
