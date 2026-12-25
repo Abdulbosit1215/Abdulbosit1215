@@ -115,11 +115,15 @@ def pen_box(c, x0, y0, x1, y1, col, sw=4.0):
     c.add(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"/>')
 
 
-def feedback_demo():
+def feedback_demo(compact=False):
     """Show one example of a pinned request, its CSS change and the result."""
-    c = Canvas(1120, 262, "feedback")
+    c = Canvas(580, 500, "feedback") if compact else Canvas(1120, 262, "feedback")
     sheet(c, grid=True, marks=False)
-    c.add(f'<path d="M512 0V262" stroke="{BORDER}" stroke-width="2"/>')
+    if compact:
+        c.add(f'<path d="M0 252H580" stroke="{BORDER}" stroke-width="2"/>')
+        c.add('<g transform="translate(34 -5)">')
+    else:
+        c.add(f'<path d="M512 0V262" stroke="{BORDER}" stroke-width="2"/>')
     c.add('<g fill="none" stroke="#2a456b" stroke-width="2" transform="rotate(-18 256 131)">'
           '<ellipse cx="256" cy="131" rx="229" ry="73"/>'
           '<ellipse cx="256" cy="131" rx="209" ry="65" stroke-dasharray="3 11"/>'
@@ -129,12 +133,20 @@ def feedback_demo():
     c.text(213, 144, "Launch", 40, PAPER, 700, "display", track=-18)
     c.add('<g class="pin">')
     pen_box(c, 104, 74, 408, 188, SIGNAL, 5)
-    for x, y in ((409, 74), (567, 56)):
+    pins = [(409, 74)]
+    if not compact:
+        pins.append((567, 56))
+    for x, y in pins:
         c.add(f'<circle cx="{x}" cy="{y}" r="20" fill="{SIGNAL}"/>')
         c.text(x, y + 9, "1", 26, PAPER, 700, "display", anchor="middle")
     c.add('</g>')
     c.add(f'<path class="cursor" d="M0 0L10 39L17 27L28 44L36 39L25 22L39 20Z" '
           f'stroke="{PAPER}" stroke-width="3" stroke-linejoin="round" fill="{INK}"/>')
+    if compact:
+        c.add('</g><g transform="translate(-526 244)">')
+        c.add(f'<g class="pin"><circle cx="567" cy="56" r="20" fill="{SIGNAL}"/>')
+        c.text(567, 65, "1", 26, PAPER, 700, "display", anchor="middle")
+        c.add('</g>')
     c.text(605, 67, "Make this button amber.", 32, INK, 700, "display", track=-12)
     c.text(550, 120, "button.launch", 23, INK2, 600, "mono")
     for y, color, label, class_name in (
@@ -145,6 +157,8 @@ def feedback_demo():
               f'fill="{color}" opacity=".09"/>')
         c.text(562, y + 11, label, 28, color, 600, "mono")
         c.add(f'<rect x="1034" y="{y-11}" width="26" height="26" rx="3" fill="{color}"/></g>')
+    if compact:
+        c.add('</g>')
     css = f"""
     .cursor {{transform:translate(424px,198px)}}
     @media (prefers-reduced-motion:no-preference) {{
@@ -161,7 +175,7 @@ def feedback_demo():
     @keyframes patch {{0%,38%,99%,100%{{opacity:0}}46%,91%{{opacity:1}}}}
     @keyframes paint {{0%,49%,100%{{fill:{COBALT}}}57%,92%{{fill:{AMBER}}}}}
     """
-    c.save("feedback.svg", css, "Pointing at a button in VibeStudio",
+    c.save("feedback-compact.svg" if compact else "feedback.svg", css, "Pointing at a button in VibeStudio",
            "Illustrated feedback loop. A pin on the Launch button leads to a CSS change from blue to amber.")
 
 
