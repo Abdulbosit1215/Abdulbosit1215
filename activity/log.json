@@ -1,0 +1,37 @@
+{
+  "checked": "2026-12-25",
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "events": [
+    {
+      "date": "2026-12-24",
+      "path": "VibeStudio/releases/tag/v0.5.6",
+      "en": "VibeStudio v0.5.6 released",
+      "uz": "VibeStudio v0.5.6 chiqdi"
+    },
+    {
+      "date": "2026-12-24",
+      "path": "cosmonova-construction-review/pull/1",
+      "en": "COSMONOVA opened the map of 1,985 sites",
+      "uz": "COSMONOVA 1 985 nuqtali xaritani ochdi"
+    },
+    {
+      "date": "2026-12-13",
+      "path": "Hybrid-SVG-VIDEO#benchmarks",
+      "en": "Hybrid SVG Video compared two rendering methods",
+      "uz": "Hybrid SVG Video ikki usulni solishtirdi"
+    }
+  ],
+  "packages": [
+    {
+      "name": "vibestudio-mcp",
+      "version": "0.5.6",
+      "count": 245
+    },
+    {
+      "name": "hybrid-svg-video",
+      "version": "0.1.0",
+      "count": 67
+    }
+  ]
+}
