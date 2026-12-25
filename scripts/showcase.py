@@ -168,3 +168,57 @@ def patch():
             c.add("</g>")
     c.save("first-light.svg", title="First light · Tashkent",
            desc="A souvenir patch from the simulated mission. A rocket arcs above the Tashkent TV tower at sunrise.")
+
+
+def demo_previews():
+    """Three small GitHub links that preview the controls on the portfolio."""
+    def frame(name):
+        c = Canvas(400, 224, name)
+        c.add('<rect width="400" height="224" rx="18" fill="#0c192c"/>')
+        return c
+
+    def finish(c, name, caption, title, desc, css):
+        c.add('<path fill="#11243e" d="M0 161H400V206Q400 224 382 224H18Q0 224 0 206Z"/>')
+        c.text(20, 204, caption, 32, "#f4f8ff", 650, "display")
+        c.add('<path d="M349 205l24 -24m-22 0h22v22" fill="none" stroke="#ffc17a" '
+              'stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>')
+        c.save("demo-" + name + ".svg",
+               css + '@media(prefers-reduced-motion:reduce){*{animation:none!important}}',
+               title, desc)
+
+    c = frame("pin")
+    c.add('<path stroke="#293e58" d="' +
+          ''.join(f'M{x} 0v161' for x in range(8, 400, 24)) +
+          ''.join(f'M0 {y}h400' for y in range(8, 161, 24)) + '"/>'
+          '<rect x="79" y="40" width="242" height="86" rx="20" fill="none" stroke="#ff707c" stroke-width="3"/>'
+          '<rect class="fill" x="87" y="48" width="226" height="70" rx="14" fill="#9cc3ff"/>')
+    c.text(198, 96, "Launch", 37, "#0a1931", 700, "display", anchor="middle")
+    c.add('<circle cx="318" cy="42" r="22" fill="#c7324b"/>')
+    c.text(318, 51, "1", 26, "#fff", 700, "mono", anchor="middle")
+    c.add('<path d="M272 102l4 44 12-13 8 14 9-5-8-14 17-2Z" fill="#fff" stroke="#0b172c" stroke-width="3"/>')
+    finish(c, "pin", "Pin a change", "Try a feedback pin", "A feedback pin turns a blue Launch button amber.",
+           ".fill{animation:color 6s infinite}@keyframes color{0%,30%,100%{fill:#9cc3ff}45%,86%{fill:#ffc17a}}")
+
+    c = frame("compare")
+    for i, year in enumerate((2023, 2025)):
+        content = (Path(OUT) / "src" / "sites" / f"CHG-0009-{year}.jpg").read_bytes()
+        image = base64.b64encode(content).decode("ascii")
+        c.add(f'<svg x="{i*200}" y="0" width="200" height="161" viewBox="{i*150} 90 150 121">'
+              f'<image href="data:image/jpeg;base64,{image}" width="300" height="300"/></svg>')
+    c.add('<path d="M200 0V161" stroke="white" stroke-width="4"/>'
+          '<circle class="handle" cx="200" cy="81" r="25" fill="#fff"/>'
+          '<path d="M195 73l-8 8 8 8m10-16 8 8-8 8" fill="none" stroke-width="4" stroke="#10213b"/>')
+    finish(c, "compare", "Compare years", "Compare years in COSMONOVA",
+           "The divider between August 2023 and August 2025. Contains modified Copernicus Sentinel data.",
+           ".handle{animation:pulse 4s infinite}@keyframes pulse{0%,100%{r:25px}50%{r:28px}}")
+
+    c = frame("type")
+    c.add('<circle cx="314" cy="59" r="39" fill="#ffc17a"/>'
+          '<path d="M0 90L64 57 135 116 196 74 266 108 353 67 400 97V161H0Z" fill="#765f92"/>'
+          '<path d="M0 115L53 100 143 135 203 102 268 131 350 115 400 89V161H0Z" fill="#433c73"/>')
+    c.add('<g class="letters">')
+    c.text(200, 111, "ORBIT", 81, "#ffffff", 700, "display", anchor="middle")
+    c.add('</g><circle cx="284" cy="85" r="47" fill="none" stroke="#ffc17a" stroke-width="6"/>'
+          '<path d="M318 119L348 147" stroke="#ffc17a" stroke-linecap="round" stroke-width="12"/>')
+    finish(c, "type", "Inspect type", "Inspect rendered type", "Illustration of an independent moving type layer.",
+           ".letters{animation:drift 6s infinite ease-in-out}@keyframes drift{0%,100%{transform:translateX(-8px)}50%{transform:translateX(8px)}}")

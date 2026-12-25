@@ -1,6 +1,6 @@
 # Engineering notes and projects
 
-[Back to the profile](https://github.com/Abdulbosit1215) · [Interactive portfolio](https://abdulbosit1215.github.io/)
+[Back to the profile](https://github.com/Abdulbosit1215) · [Interactive portfolio](https://abdulbosit1215.github.io/) · [Build journal](https://abdulbosit1215.github.io/#journal) · [Try a feedback pin](https://abdulbosit1215.github.io/#try-pin)
 
 ## [VibeStudio](https://github.com/Abdulbosit1215/VibeStudio)
 
@@ -88,7 +88,7 @@ I use RIFE to smooth SVG motion and render the text separately at **60 fps** so 
   </picture>
 </a>
 
-[Compare the renders](https://github.com/Abdulbosit1215/Hybrid-SVG-VIDEO/blob/main/assets/hero_comparison.gif) · [Explore the scene](https://github.com/Abdulbosit1215/Hybrid-SVG-VIDEO/tree/main/examples/demo_scene)
+[Inspect a frame](https://abdulbosit1215.github.io/#inspect-type) · [Compare the renders](https://github.com/Abdulbosit1215/Hybrid-SVG-VIDEO/blob/main/assets/hero_comparison.gif) · [Explore the scene](https://github.com/Abdulbosit1215/Hybrid-SVG-VIDEO/tree/main/examples/demo_scene)
 
 <details>
 <summary>Which renderer was faster?</summary>
@@ -103,7 +103,7 @@ On a GTX 1650, rendering a three-second 1080p clip took **28.64 seconds** at nat
 
 My team and I built a carbon-fibre car shell for the Shell Eco-marathon. I’m now working on a CNC machine called **MyCNC** and two tools for 3D printing, **PRINTCHI** and **Smart Spool**.
 
-[Workshop illustrations](https://abdulbosit1215.github.io/#workshop) · [ESP32-S references](https://github.com/Abdulbosit1215/ESP32-s) · [3D CubeSat concept](./assets/cubesat.stl)
+[Simulated orbit](https://abdulbosit1215.github.io/#orbit) · [Workshop illustrations](https://abdulbosit1215.github.io/#workshop) · [ESP32-S references](https://github.com/Abdulbosit1215/ESP32-s) · [3D CubeSat concept](./assets/cubesat.stl)
 
 <details>
 <summary>Three smaller projects you can explore</summary>

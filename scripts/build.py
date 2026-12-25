@@ -791,6 +791,7 @@ if __name__ == "__main__":
     cards.feedback_demo(compact=True)
     cards.card_vibe()
     site_swipes()
+    showcase.demo_previews()
     showcase.targets([site for _, site, _, _ in launch.TARGETS])
     showcase.layers()
     showcase.layers(compact=True)
