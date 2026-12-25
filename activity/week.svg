@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 440" width="660" height="440" role="img" aria-labelledby="title desc">
+<title id="title">Recent project activity</title>
+<desc id="desc">My commits by week and weekly package downloads. See the linked tables for the counts and sources.</desc>
+<rect width="660" height="440" fill="#0d1628" rx="12"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="24" y="40" font-size="27" fill="#f2f6ff" font-weight="700" text-anchor="start">My commits</text>
+<text x="636" y="39" font-size="21" fill="#b9cce7" font-weight="500" text-anchor="end">Weeks starting Monday</text>
+<text x="265" y="81" font-size="21" fill="#b9cce7" font-weight="500" text-anchor="middle">23 Nov</text>
+<text x="371" y="81" font-size="21" fill="#b9cce7" font-weight="500" text-anchor="middle">30 Nov</text>
+<text x="477" y="81" font-size="21" fill="#b9cce7" font-weight="500" text-anchor="middle">7 Dec</text>
+<text x="583" y="81" font-size="21" fill="#b9cce7" font-weight="500" text-anchor="middle">14 Dec</text>
+<text x="24" y="122" font-size="22" fill="#f2f6ff" font-weight="600" text-anchor="start">VibeStudio</text>
+<rect x="217" y="94" width="96" height="41" rx="6" fill="#192841"/>
+<text x="265" y="122" font-size="22" fill="#92a9ca" font-weight="400" text-anchor="middle">0</text>
+<rect x="323" y="94" width="96" height="41" rx="6" fill="#192841"/>
+<text x="371" y="122" font-size="22" fill="#92a9ca" font-weight="400" text-anchor="middle">0</text>
+<rect x="429" y="94" width="96" height="41" rx="6" fill="#ffc17a"/>
+<text x="477" y="122" font-size="22" fill="#0d1628" font-weight="600" text-anchor="middle">44</text>
+<rect x="535" y="94" width="96" height="41" rx="6" fill="#192841"/>
+<text x="583" y="122" font-size="22" fill="#92a9ca" font-weight="400" text-anchor="middle">0</text>
+<text x="24" y="170" font-size="22" fill="#f2f6ff" font-weight="600" text-anchor="start">COSMONOVA</text>
+<rect x="217" y="142" width="96" height="41" rx="6" fill="#192841"/>
+<text x="265" y="170" font-size="22" fill="#92a9ca" font-weight="400" text-anchor="middle">0</text>
+<rect x="323" y="142" width="96" height="41" rx="6" fill="#8dc7ff"/>
+<text x="371" y="170" font-size="22" fill="#0d1628" font-weight="600" text-anchor="middle">9</text>
+<rect x="429" y="142" width="96" height="41" rx="6" fill="#192841"/>
+<text x="477" y="170" font-size="22" fill="#92a9ca" font-weight="400" text-anchor="middle">0</text>
+<rect x="535" y="142" width="96" height="41" rx="6" fill="#192841"/>
+<text x="583" y="170" font-size="22" fill="#92a9ca" font-weight="400" text-anchor="middle">0</text>
+<text x="24" y="218" font-size="22" fill="#f2f6ff" font-weight="600" text-anchor="start">Hybrid SVG Video</text>
+<rect x="217" y="190" width="96" height="41" rx="6" fill="#192841"/>
+<text x="265" y="218" font-size="22" fill="#92a9ca" font-weight="400" text-anchor="middle">0</text>
+<rect x="323" y="190" width="96" height="41" rx="6" fill="#192841"/>
+<text x="371" y="218" font-size="22" fill="#92a9ca" font-weight="400" text-anchor="middle">0</text>
+<rect x="429" y="190" width="96" height="41" rx="6" fill="#32639c"/>
+<text x="477" y="218" font-size="22" fill="#eef5ff" font-weight="600" text-anchor="middle">7</text>
+<rect x="535" y="190" width="96" height="41" rx="6" fill="#192841"/>
+<text x="583" y="218" font-size="22" fill="#92a9ca" font-weight="400" text-anchor="middle">0</text>
+<path d="M24 255H636" stroke="#364865" stroke-width="1.5"/>
+<text x="24" y="295" font-size="27" fill="#f2f6ff" font-weight="700" text-anchor="start">npm downloads</text>
+<text x="636" y="294" font-size="21" fill="#b9cce7" font-weight="500" text-anchor="end">14 Dec – 20 Dec 2026</text>
+<text x="24" y="331" font-size="20" fill="#b9cce7" font-weight="500" text-anchor="start">Package</text>
+<text x="393" y="331" font-size="20" fill="#b9cce7" font-weight="500" text-anchor="middle">Latest</text>
+<text x="636" y="331" font-size="20" fill="#b9cce7" font-weight="500" text-anchor="end">All versions</text>
+<text x="24" y="372" font-size="22" fill="#f2f6ff" font-weight="600" text-anchor="start">vibestudio-mcp</text>
+<text x="393" y="372" font-size="22" fill="#93c6ff" font-weight="600" text-anchor="middle">v0.5.6</text>
+<text x="636" y="372" font-size="24" fill="#ffc17a" font-weight="700" text-anchor="end">245</text>
+<text x="24" y="412" font-size="22" fill="#f2f6ff" font-weight="600" text-anchor="start">hybrid-svg-video</text>
+<text x="393" y="412" font-size="22" fill="#93c6ff" font-weight="600" text-anchor="middle">v0.1.0</text>
+<text x="636" y="412" font-size="24" fill="#ffc17a" font-weight="700" text-anchor="end">67</text>
+</g></svg>

@@ -27,9 +27,9 @@ def targets(sites):
                 "and C is a city block. Contains modified Copernicus Sentinel data (2025).")
 
 
-def layers():
+def layers(compact=False):
     """Reuse each layer in the composite, keeping the letters vector-sharp throughout."""
-    c = Canvas(1200, 312, "layers")
+    c = Canvas(794, 690, "layers") if compact else Canvas(1200, 312, "layers")
     sheet(c, marks=False)
     c.add_def("""
     <clipPath id="frame"><rect width="346" height="204"/></clipPath>
@@ -74,7 +74,12 @@ def layers():
     c.add('</g></g></defs>')
     for i, label in enumerate(("SVG motion", "Type at 60 fps", "Final frame")):
         x = 21 + i * 406
-        c.add(f'<g transform="translate({x} 21)"><g clip-path="url(#frame)">')
+        transform = f"translate({x} 21)"
+        cx, baseline = x + 173, 278
+        if compact and i == 2:
+            transform = "translate(146.15 315) scale(1.45)"
+            cx, baseline = 397, 662
+        c.add(f'<g transform="{transform}"><g clip-path="url(#frame)">')
         if i == 1:
             c.add('<rect width="346" height="204" fill="url(#alpha)"/>')
         else:
@@ -82,8 +87,9 @@ def layers():
         if i > 0:
             c.add('<use href="#type"/>')
         c.add('</g><rect width="346" height="204" fill="none" stroke="#455774" stroke-width="2"/></g>')
-        c.text(x + 173, 278, label, 33, INK, 700, "display", track=-14, anchor="middle")
-    c.add('<path d="M381 123H413M397 107V139M788 116H818M788 130H818" '
+        c.text(cx, baseline, label, 33, INK, 700, "display", track=-14, anchor="middle")
+    operators = "M381 123H413M397 107V139" + ("" if compact else "M788 116H818M788 130H818")
+    c.add(f'<path d="{operators}" '
           'stroke="#ffc172" stroke-width="6" stroke-linecap="round"/>')
     css = """
     @media (prefers-reduced-motion:no-preference) {
@@ -100,7 +106,7 @@ def layers():
     }
     @media (prefers-reduced-motion:reduce) {.pass{opacity:0}}
     """
-    c.save("layers.svg", css, "Two layers, one frame",
+    c.save("layers-compact.svg" if compact else "layers.svg", css, "Two layers, one frame",
            "Illustration of the workflow. The same landscape and independent title combine in the final frame.")
 
 

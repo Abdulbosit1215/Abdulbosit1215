@@ -9,15 +9,20 @@
   </a>
 </p>
 
-**Salom!** I’m Abdulbosit. I build AI tools, map New Tashkent from space and dream of launching a CubeSat from Uzbekistan.
+**Salom!** I’m Abdulbosit. I build tools for AI coding agents and map how New Tashkent is growing. One day I want to photograph my city from a CubeSat built in Uzbekistan.
 
-[VibeStudio demo](https://cdn.jsdelivr.net/gh/Abdulbosit1215/VibeStudio@a2a7388262b209b8386deb4eecfa02d9e8786b2a/.github/assets/vibestudio-demo.mp4) · [Image quiz](#cosmonova) · [Launch game](#launch-a-cubesat)
+[VibeStudio demo](https://cdn.jsdelivr.net/gh/Abdulbosit1215/VibeStudio@a2a7388262b209b8386deb4eecfa02d9e8786b2a/.github/assets/vibestudio-demo.mp4) · [Tashkent map](https://frontend-amber-beta-80.vercel.app/) · [Launch game](#launch-a-cubesat) · [Get in touch](#lets-build-together)
 
 ## [VibeStudio](https://github.com/Abdulbosit1215/VibeStudio)
 
 I built VibeStudio so I can point to a button or video frame and show my coding agent what to fix. When I pin a button, the agent gets a screenshot, CSS selector and styles over MCP.
 
-[![Illustrated example of a VibeStudio pin changing a blue Launch button to amber. Watch the 68-second demo.](./assets/feedback.svg?v=04df8ca6)](https://cdn.jsdelivr.net/gh/Abdulbosit1215/VibeStudio@a2a7388262b209b8386deb4eecfa02d9e8786b2a/.github/assets/vibestudio-demo.mp4)
+<a href="https://cdn.jsdelivr.net/gh/Abdulbosit1215/VibeStudio@a2a7388262b209b8386deb4eecfa02d9e8786b2a/.github/assets/vibestudio-demo.mp4">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/feedback-compact.svg?v=d204a696">
+    <img src="./assets/feedback.svg?v=04df8ca6" width="100%" alt="Illustration of a VibeStudio pin changing a blue Launch button to amber. Watch the 68-second demo.">
+  </picture>
+</a>
 
 [Watch 68s demo](https://cdn.jsdelivr.net/gh/Abdulbosit1215/VibeStudio@a2a7388262b209b8386deb4eecfa02d9e8786b2a/.github/assets/vibestudio-demo.mp4) · [Install](https://github.com/Abdulbosit1215/VibeStudio#install) · [Latest release](https://github.com/Abdulbosit1215/VibeStudio/releases/latest)
 
@@ -26,20 +31,34 @@ I built VibeStudio so I can point to a button or video frame and show my coding 
 
 [![VibeStudio with a red feedback pin on the Start free button, ready to send to an agent.](https://raw.githubusercontent.com/Abdulbosit1215/VibeStudio/98edbbb4b704bdd9a9b27e0d0b2eeced20724d84/.github/assets/screenshots/show-my-agent.png)](https://github.com/Abdulbosit1215/VibeStudio#show-my-agent)
 
-With Node.js 18 or later, run these commands inside a website or video project.
+With Node.js 18 or later, run these commands in a website or video project. The setup step backs up and updates the configuration of every detected agent. You can skip that step and [connect an agent by hand](https://github.com/Abdulbosit1215/VibeStudio#install).
 
 ```sh
 npm install --global vibestudio-mcp
+vibestudio setup --all-detected
 vibestudio open .
 ```
 
-[Connect your agent](https://github.com/Abdulbosit1215/VibeStudio#install) · [Explore the MCP tools](https://github.com/Abdulbosit1215/VibeStudio#mcp-tools) · [Ask a question](https://github.com/Abdulbosit1215/VibeStudio/discussions)
+[Explore the MCP tools](https://github.com/Abdulbosit1215/VibeStudio#mcp-tools) · [Ask a question](https://github.com/Abdulbosit1215/VibeStudio/discussions)
+
+</details>
+
+<details>
+<summary>Engineering note · Why did a phone screenshot come with desktop CSS?</summary>
+
+When you switched from desktop to phone, the same heading could shrink from **112 px to 62.4 px**. VibeStudio kept the measurements from when you first selected it, so an agent could get a phone screenshot with the old desktop font size.
+
+In [v0.5.6](https://github.com/Abdulbosit1215/VibeStudio/releases/tag/v0.5.6), the editor reads the styles again on resize and just before capture. The [regression test](https://github.com/Abdulbosit1215/VibeStudio/blob/v0.5.6/tests/bridge-styles.mjs) changes the font a second time to check that the agent gets the latest value.
 
 </details>
 
 ## [COSMONOVA](https://github.com/Abdulbosit1215/cosmonova-construction-review)
 
 I led our team in Uzspace Challenge 2. We compared Sentinel-2 images from 2023 and 2025 across **527 km²** of New Tashkent and ranked **1,985 sites** for planners to review.
+
+[Explore all 1,985 sites](https://frontend-amber-beta-80.vercel.app/) · [Review queue (CSV)](https://raw.githubusercontent.com/Abdulbosit1215/cosmonova-construction-review/main/outputs/review_queue.csv)
+
+The map shows a saved analysis. Filter by priority or drag the divider at one of four sites with before-and-after imagery.
 
 **Which image shows the stadium?** Which red outline covers the most ground?
 
@@ -52,7 +71,9 @@ I led our team in Uzspace Challenge 2. We compared Sentinel-2 images from 2023 a
 
 **B** is the stadium. The white oval surrounds the pitch. **A** has the largest detected change at **4.57 hectares**, followed by C at 4.17 and B at 2.17.
 
-[![Four views of New Tashkent changing between August 2023 and August 2025. A stadium appears in the first image. Open the map of 12 sites.](./assets/site-swipes.svg?v=63c75abf)](./assets/src/top-sites.geojson)
+[![Four views of New Tashkent changing between August 2023 and August 2025. Open the stadium comparison on the map.](./assets/site-swipes.svg?v=63c75abf)](https://frontend-amber-beta-80.vercel.app/#CHG-0012)
+
+Compare the satellite images yourself for [A · Sports complex](https://frontend-amber-beta-80.vercel.app/#CHG-0009), [B · Stadium](https://frontend-amber-beta-80.vercel.app/#CHG-0012) or [C · City block](https://frontend-amber-beta-80.vercel.app/#CHG-0003).
 
 </details>
 
@@ -67,13 +88,16 @@ An AI review of the [top 20 sites](https://github.com/Abdulbosit1215/cosmonova-c
 
 </details>
 
-[Map of 12 sites](./assets/src/top-sites.geojson) · [All 1,985 sites (CSV)](https://github.com/Abdulbosit1215/cosmonova-construction-review/blob/main/outputs/review_queue.csv)
-
 ## [Hybrid SVG Video](https://github.com/Abdulbosit1215/Hybrid-SVG-VIDEO)
 
 I use RIFE to smooth SVG motion and render the text separately at **60 fps** so moving letters stay sharp.
 
-[![Illustration of the two layers. An animated mountain scene and the title ORBIT combine in the last frame. Open the actual comparison.](./assets/layers.svg?v=ae5db5e5)](https://github.com/Abdulbosit1215/Hybrid-SVG-VIDEO/blob/main/assets/hero_comparison.gif)
+<a href="https://github.com/Abdulbosit1215/Hybrid-SVG-VIDEO/blob/main/assets/hero_comparison.gif">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/layers-compact.svg?v=3714d6c5">
+    <img src="./assets/layers.svg?v=ae5db5e5" width="100%" alt="An illustrated mountain scene and the title ORBIT combine in the last frame. Open the actual render comparison.">
+  </picture>
+</a>
 
 [Compare the renders](https://github.com/Abdulbosit1215/Hybrid-SVG-VIDEO/blob/main/assets/hero_comparison.gif) · [Explore the scene](https://github.com/Abdulbosit1215/Hybrid-SVG-VIDEO/tree/main/examples/demo_scene)
 
@@ -206,14 +230,16 @@ Python draws the [skyline](./scripts/skyline.py) and the [launch sequence](./scr
 </details>
 
 <details>
-<summary>GitHub activity and languages</summary>
+<summary>Project activity, package releases and npm downloads</summary>
 
-![GitHub contribution history](https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Abdulbosit1215&theme=github_dark)
+[![Commits to my three featured projects, latest package versions and weekly npm downloads. Open the report for counts and dates.](./activity/week.svg)](./activity/README.md)
 
-<p align="center"><img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=Abdulbosit1215&theme=github_dark&utcOffset=5" alt="Commits by hour in Tashkent" width="48%" /> <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=Abdulbosit1215&theme=github_dark" alt="Languages by commit count" width="48%" /></p>
+[Data and sources](./activity/README.md) · [Languages](https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=Abdulbosit1215&theme=github_dark) · [Commits by hour](https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=Abdulbosit1215&theme=github_dark&utcOffset=5)
 
 </details>
 
----
+## Let’s build together
 
-Building a satellite, a machine or a tool for coding agents? [Say hello on X](https://x.com/Abdulbosit1215) · [Browse all my repositories](https://github.com/Abdulbosit1215?tab=repositories)
+I’d love to work with people testing coding agents on real projects, checking satellite detections on the ground or building CubeSat hardware in Uzbekistan.
+
+[Say hello on X](https://x.com/Abdulbosit1215) · [Join the VibeStudio discussion](https://github.com/Abdulbosit1215/VibeStudio/discussions) · [Browse my repositories](https://github.com/Abdulbosit1215?tab=repositories)
