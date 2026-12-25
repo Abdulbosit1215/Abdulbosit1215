@@ -11,7 +11,7 @@
 
 **Salom!** I’m Abdulbosit. I build tools for AI coding agents and map how New Tashkent is growing. One day I want to photograph my city from a CubeSat built in Uzbekistan.
 
-[VibeStudio demo](https://cdn.jsdelivr.net/gh/Abdulbosit1215/VibeStudio@a2a7388262b209b8386deb4eecfa02d9e8786b2a/.github/assets/vibestudio-demo.mp4) · [Tashkent map](https://frontend-amber-beta-80.vercel.app/) · [Launch game](#launch-a-cubesat) · [Get in touch](#lets-build-together)
+**[Portfolio ↗](https://abdulbosit1215.github.io/)** · [VibeStudio demo](https://cdn.jsdelivr.net/gh/Abdulbosit1215/VibeStudio@a2a7388262b209b8386deb4eecfa02d9e8786b2a/.github/assets/vibestudio-demo.mp4) · [Tashkent map](https://frontend-amber-beta-80.vercel.app/) · [Launch game](#launch-a-cubesat) · [Get in touch](#lets-build-together)
 
 ## [VibeStudio](https://github.com/Abdulbosit1215/VibeStudio)
 
@@ -114,7 +114,7 @@ On a GTX 1650, rendering a three-second 1080p clip took **28.64 seconds** at nat
 
 My team and I built a carbon-fibre car shell for the Shell Eco-marathon. I’m now working on a CNC machine called **MyCNC** and two tools for 3D printing, **PRINTCHI** and **Smart Spool**.
 
-[ESP32-S references](https://github.com/Abdulbosit1215/ESP32-s) · [3D CubeSat concept](./assets/cubesat.stl)
+[Workshop illustrations](https://abdulbosit1215.github.io/#workshop) · [ESP32-S references](https://github.com/Abdulbosit1215/ESP32-s) · [3D CubeSat concept](./assets/cubesat.stl)
 
 <details>
 <summary>Three smaller projects you can explore</summary>
