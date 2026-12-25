@@ -13,15 +13,38 @@
 
 **[Portfolio ↗](https://abdulbosit1215.github.io/)** · [Play First Light](https://abdulbosit1215.github.io/#first-light) · [My story](https://abdulbosit1215.github.io/#about) · [Résumé](https://abdulbosit1215.github.io/assets/Abdulbosit-Resume.pdf) · [Say salom on GitHub](https://github.com/Abdulbosit1215/abdulbosit1215.github.io/discussions/3)
 
-## What I build
+**On my workbench** · I’m building [MyCNC](https://abdulbosit1215.github.io/#cnc) and [Smart Spool](https://abdulbosit1215.github.io/#spool). You can also [simulate a CubeSat pass over Tashkent](https://abdulbosit1215.github.io/#orbit).
 
-**[VibeStudio](https://github.com/Abdulbosit1215/VibeStudio)** lets you point at a page or video frame and show a coding agent what to fix. [Try a feedback pin](https://abdulbosit1215.github.io/#vibestudio) · [Install](https://github.com/Abdulbosit1215/VibeStudio#install)
+## Try my projects
 
-**[COSMONOVA](https://github.com/Abdulbosit1215/cosmonova-construction-review)** is our Sentinel-2 study of 527 km² in New Tashkent. I led the team that ranked 1,985 sites for review. [Explore the map](https://frontend-amber-beta-80.vercel.app/) · [Compare 2023 and 2025](https://abdulbosit1215.github.io/#cosmonova)
+**24 Dec 2026** · In [VibeStudio 0.5.6](https://github.com/Abdulbosit1215/VibeStudio/releases/tag/v0.5.6), I fixed a bug that paired a phone screenshot with desktop styles. [Reproduce it](https://abdulbosit1215.github.io/#try-pin) · [See the regression test](https://github.com/Abdulbosit1215/VibeStudio/blob/v0.5.6/tests/bridge-styles.mjs)
 
-**[Hybrid SVG Video](https://github.com/Abdulbosit1215/Hybrid-SVG-VIDEO)** keeps moving letters sharp by drawing type separately at 60 fps. [Toggle the layers](https://abdulbosit1215.github.io/#hybrid) · [See the benchmark](https://abdulbosit1215.github.io/#timings)
+<p align="center">
+  <a href="https://abdulbosit1215.github.io/#try-pin"><img src="./assets/demo-pin.svg" width="32%" alt="VibeStudio. Pin the Launch button and test a screen resize."></a>
+  <a href="https://abdulbosit1215.github.io/#site-0009"><img src="./assets/demo-compare.svg" width="32%" alt="COSMONOVA. Compare two Sentinel-2 views of New Tashkent."></a>
+  <a href="https://abdulbosit1215.github.io/#inspect-type"><img src="./assets/demo-type.svg" width="32%" alt="Hybrid SVG Video. Magnify the same word in two renders."></a>
+</p>
 
-[My workshop](https://abdulbosit1215.github.io/#workshop) · [Engineering notes and image quiz](./PROJECTS.md) · [Project log](https://abdulbosit1215.github.io/#activity)
+**[VibeStudio](https://github.com/Abdulbosit1215/VibeStudio)** lets you point at a page or video frame and show a coding agent what to fix. [Try a feedback pin](https://abdulbosit1215.github.io/#try-pin) · [Install](https://github.com/Abdulbosit1215/VibeStudio#install)
+
+**[COSMONOVA](https://github.com/Abdulbosit1215/cosmonova-construction-review)** is our Sentinel-2 study of 527 km² in New Tashkent. I led the team that ranked 1,985 sites for review. [Explore the map](https://frontend-amber-beta-80.vercel.app/) · [Investigate a missed change](https://abdulbosit1215.github.io/#review-example)
+
+**[Hybrid SVG Video](https://github.com/Abdulbosit1215/Hybrid-SVG-VIDEO)** draws the text separately at 60 fps so moving letters stay sharp. [Inspect the type](https://abdulbosit1215.github.io/#inspect-type) · [See the benchmark](https://abdulbosit1215.github.io/#timings)
+
+<sub>Middle preview contains modified Copernicus Sentinel data (2023 and 2025). The other two previews are illustrations.</sub>
+
+[Build journal](https://abdulbosit1215.github.io/#journal) · [Engineering notes](./PROJECTS.md) · [Project log](https://abdulbosit1215.github.io/#activity)
+
+<details>
+<summary>My path from a Django player to a CubeSat</summary>
+
+[![Milestones from early software and a carbon-fibre shell to VibeStudio and COSMONOVA, followed by my goals for a future CubeSat.](./assets/flight-plan.svg)](https://abdulbosit1215.github.io/#about)
+
+In 2022 I built a [music player](https://github.com/Abdulbosit1215/Music-player-in-django). In 2025 I made a [Telegram menu in Uzbek](https://github.com/Abdulbosit1215/Simple-Delivery-Bot). In 2026 I released two open-source tools and led our New Tashkent study.
+
+[Trace a simulated pass over Tashkent](https://abdulbosit1215.github.io/#orbit) · [Rotate my 3U concept](./assets/cubesat.stl)
+
+</details>
 
 <details>
 <summary>Recent releases and npm downloads</summary>
@@ -53,7 +76,7 @@ Open each stage below to fly a simulated mission over my city. Already in orbit?
 
 **4 · Which part of New Tashkent changed the most?**
 
-These three views are from August 2023. Pick a target to play **First Light**, slide between years and see what appeared by August 2025.
+These three views are from August 2023. Choose a target and slide to August 2025. Identify all three in **First Light** to save a Tashkent postcard, rank the changes and unlock a bonus site.
 
 | [Target A](https://abdulbosit1215.github.io/#flight-A) | [Target B](https://abdulbosit1215.github.io/#flight-B) | [Target C](https://abdulbosit1215.github.io/#flight-C) |
 | :---: | :---: | :---: |
@@ -117,4 +140,10 @@ A new **city block** took shape beside the roundabout. The flagged area covers *
 
 ## Let’s build together
 
-What are you building? [Tell me in GitHub Discussions](https://github.com/Abdulbosit1215/abdulbosit1215.github.io/discussions/3). If you tried a demo, I’d love to hear what you expected and what happened.
+I’d love a second pair of eyes on these projects.
+
+- **Developers** · [Resize a feedback pin](https://abdulbosit1215.github.io/#try-pin) and tell me if the displayed font size and the reported one differ in fixed mode.
+- **Map readers** · [Try a review decision](https://abdulbosit1215.github.io/#review-example). Which seasonal clue would you check next?
+- **Makers** · [Try the filament calculator](https://abdulbosit1215.github.io/#spool) and tell me how the estimate compares with your spool.
+
+[Share a result or introduce your own project on GitHub Discussions](https://github.com/Abdulbosit1215/abdulbosit1215.github.io/discussions/3). The conversation is public, so leave out private information.
