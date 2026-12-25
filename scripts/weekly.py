@@ -155,6 +155,31 @@ def report(today, weeks, end, activity, packages):
     return "\n".join(lines)
 
 
+def public_log(today, start, end, packages):
+    events = []
+    for name, repo in PROJECTS.items():
+        base = f"https://api.github.com/repos/{OWNER}/{repo}"
+        releases = read(base + "/releases?per_page=5")
+        latest = next((r for r in releases if not r["draft"] and not r["prerelease"]), None)
+        if latest:
+            tag = latest["tag_name"]
+            if not re.fullmatch(r"[a-zA-Z0-9_.+-]+", tag):
+                continue
+            day = latest["published_at"][:10]
+            path = f"{repo}/releases/tag/{tag}"
+            en, uz = f"{name} {tag} released", f"{name} {tag} chiqdi"
+        elif name == "COSMONOVA":
+            day, path = "2026-12-24", f"{repo}/pull/1"
+            en, uz = "COSMONOVA opened the map of 1,985 sites", "COSMONOVA 1 985 nuqtali xaritani ochdi"
+        else:
+            day, path = "2026-12-13", f"{repo}#benchmarks"
+            en, uz = "Hybrid SVG Video compared two rendering methods", "Hybrid SVG Video ikki usulni solishtirdi"
+        events.append(dict(date=day, path=path, en=en, uz=uz))
+    events.sort(key=lambda row: row["date"], reverse=True)
+    return dict(checked=str(today), start=str(start), end=str(end), events=events,
+                packages=[dict(name=k, version=v[0], count=v[1]) for k,v in packages.items()])
+
+
 def main():
     today = datetime.now(timezone.utc).date()
     weeks, end = period(today)
@@ -162,7 +187,9 @@ def main():
     packages = {name: package_info(name, weeks[-1], end) for name in PACKAGES}
     svg = chart(weeks, end, activity, packages)
     md = report(today, weeks, end, activity, packages)
+    data = public_log(today, weeks[-1], end, packages)
     OUT.mkdir(exist_ok=True)
+    (OUT / "log.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     (OUT / "week.svg").write_text(svg, encoding="utf-8", newline="\n")
     (OUT / "README.md").write_text(md, encoding="utf-8", newline="\n")
 
