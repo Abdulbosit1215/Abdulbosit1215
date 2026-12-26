@@ -16,6 +16,8 @@ import cards
 import launch
 import skyline
 import showcase
+import discovery
+import tool_cards
 
 ROOT = os.path.join(HERE, "..")
 
@@ -772,6 +774,7 @@ def readme():
         version = hashlib.md5((assets / m.group(1)).read_bytes()).hexdigest()[:8]
         return f"{m.group(0)}?v={version}"
 
+    md = discovery.insert(md)
     md = re.sub(r"\./assets/([\w-]+\.svg)", bust, md)
     readme_path = Path(ROOT) / "README.md"
     readme_path.write_text(md, encoding="utf-8", newline="\n")
@@ -791,6 +794,7 @@ if __name__ == "__main__":
     cards.feedback_demo(compact=True)
     cards.card_vibe()
     site_swipes()
+    tool_cards.build()
     showcase.demo_previews()
     showcase.targets([site for _, site, _, _ in launch.TARGETS])
     showcase.layers()

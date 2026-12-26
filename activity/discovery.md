@@ -1,0 +1,1 @@
+**26 Dec 2026 · [How much filament is left?](https://abdulbosit1215.github.io/#journal)** A scale weighs the empty reel too. Smart Spool Pro subtracts it before checking the slicer estimate and a reserve.

@@ -9,31 +9,33 @@
   </a>
 </p>
 
-**Salom!** I’m Abdulbosit. I build tools for AI coding agents and map how New Tashkent is growing. One day I want to photograph my city from a CubeSat built in Uzbekistan.
+**Salom! I’m Abdulbosit.** I build tools for coding agents and study how New Tashkent is changing. My goal is to photograph my city from a CubeSat built in Uzbekistan.
 
-**[Portfolio ↗](https://abdulbosit1215.github.io/)** · [Play First Light](https://abdulbosit1215.github.io/#first-light) · [My story](https://abdulbosit1215.github.io/#about) · [Résumé](https://abdulbosit1215.github.io/assets/Abdulbosit-Resume.pdf) · [Say salom on GitHub](https://github.com/Abdulbosit1215/abdulbosit1215.github.io/discussions/3)
+[Portfolio](https://abdulbosit1215.github.io/) · [First Light](https://abdulbosit1215.github.io/#first-light) · [Résumé](https://abdulbosit1215.github.io/assets/Abdulbosit-Resume.pdf) · [O‘zbekcha](https://abdulbosit1215.github.io/?lang=uz) · [Say salom](https://github.com/Abdulbosit1215/abdulbosit1215.github.io/discussions/3)
 
-**On my workbench** · I’m building [MyCNC](https://abdulbosit1215.github.io/#cnc) and [Smart Spool](https://abdulbosit1215.github.io/#spool). You can also [simulate a CubeSat pass over Tashkent](https://abdulbosit1215.github.io/#orbit).
-
-## Try my projects
-
-**24 Dec 2026** · In [VibeStudio 0.5.6](https://github.com/Abdulbosit1215/VibeStudio/releases/tag/v0.5.6), I fixed a bug that paired a phone screenshot with desktop styles. [Reproduce it](https://abdulbosit1215.github.io/#try-pin) · [See the regression test](https://github.com/Abdulbosit1215/VibeStudio/blob/v0.5.6/tests/bridge-styles.mjs)
+## Free tools
 
 <p align="center">
-  <a href="https://abdulbosit1215.github.io/#try-pin"><img src="./assets/demo-pin.svg" width="32%" alt="VibeStudio. Pin the Launch button and test a screen resize."></a>
-  <a href="https://abdulbosit1215.github.io/#site-0009"><img src="./assets/demo-compare.svg" width="32%" alt="COSMONOVA. Compare two Sentinel-2 views of New Tashkent."></a>
-  <a href="https://abdulbosit1215.github.io/#inspect-type"><img src="./assets/demo-type.svg" width="32%" alt="Hybrid SVG Video. Magnify the same word in two renders."></a>
+  <a href="https://abdulbosit1215.github.io/#compare"><img src="./assets/tool-compare.svg" width="48%" alt="Image Compare Studio. Slide between images, add pins and export a PNG."></a>
+  <a href="https://abdulbosit1215.github.io/#spool"><img src="./assets/tool-spool.svg" width="48%" alt="Smart Spool Pro. Check whether the filament will last through a print."></a>
 </p>
 
-**[VibeStudio](https://github.com/Abdulbosit1215/VibeStudio)** lets you point at a page or video frame and show a coding agent what to fix. [Try a feedback pin](https://abdulbosit1215.github.io/#try-pin) · [Install](https://github.com/Abdulbosit1215/VibeStudio#install)
+**Image Compare Studio** keeps both photos on your device. **Smart Spool Pro** subtracts the empty reel and accounts for your print reserve.
 
-**[COSMONOVA](https://github.com/Abdulbosit1215/cosmonova-construction-review)** is our Sentinel-2 study of 527 km² in New Tashkent. I led the team that ranked 1,985 sites for review. [Explore the map](https://frontend-amber-beta-80.vercel.app/) · [Investigate a missed change](https://abdulbosit1215.github.io/#review-example)
+[Plan a sunset](https://abdulbosit1215.github.io/#sky-plan) · [Track the ISS](https://abdulbosit1215.github.io/#passes) · [Draw an SVG](https://abdulbosit1215.github.io/#cnc) · [QR codes](https://abdulbosit1215.github.io/#qr) · [README writer](https://abdulbosit1215.github.io/#markdown) · [All tools](https://abdulbosit1215.github.io/#tools)
 
-**[Hybrid SVG Video](https://github.com/Abdulbosit1215/Hybrid-SVG-VIDEO)** draws the text separately at 60 fps so moving letters stay sharp. [Inspect the type](https://abdulbosit1215.github.io/#inspect-type) · [See the benchmark](https://abdulbosit1215.github.io/#timings)
+<sub>Comparison preview contains modified Copernicus Sentinel data from 2023 and 2025. The spool calculation is an example.</sub>
 
-<sub>Middle preview contains modified Copernicus Sentinel data (2023 and 2025). The other two previews are illustrations.</sub>
+## What I’m building
 
-[Build journal](https://abdulbosit1215.github.io/#journal) · [Engineering notes](./PROJECTS.md) · [Project log](https://abdulbosit1215.github.io/#activity)
+<!-- discovery:start -->
+<!-- discovery:end -->
+
+- **[VibeStudio](https://github.com/Abdulbosit1215/VibeStudio)** · I fixed a bug that paired phone screenshots with desktop styles in v0.5.6. [Reproduce the bug](https://abdulbosit1215.github.io/#try-pin)
+- **[COSMONOVA](https://github.com/Abdulbosit1215/cosmonova-construction-review)** · I led our team in ranking 1,985 sites across 527 km² for review. [Compare two years](https://abdulbosit1215.github.io/#site-0009)
+- **[Hybrid SVG Video](https://github.com/Abdulbosit1215/Hybrid-SVG-VIDEO)** · I render letters separately at 60 fps so they stay sharp in motion. [Inspect the letters](https://abdulbosit1215.github.io/#inspect-type)
+
+On my workbench I’m building **MyCNC** and experimenting with **Smart Spool**. [See the concept drawings](https://abdulbosit1215.github.io/#workshop) · [Engineering notes](./PROJECTS.md) · [Downloads](https://abdulbosit1215.github.io/#downloads)
 
 <details>
 <summary>My path from a Django player to a CubeSat</summary>
@@ -55,7 +57,7 @@ In 2022 I built a [music player](https://github.com/Abdulbosit1215/Music-player-
 
 ## Launch a CubeSat
 
-Open each stage below to fly a simulated mission over my city. Already in orbit? [Pick a target in First Light](https://abdulbosit1215.github.io/#first-light).
+Open each stage to fly a simulated mission over my city. [Collect six passport stamps](https://abdulbosit1215.github.io/#passport) as you try the tools.
 
 ![First light. A rocket waits at the launch pad for a simulated flight to a 520 km orbit.](./assets/launch-console.svg)
 
@@ -140,10 +142,8 @@ A new **city block** took shape beside the roundabout. The flagged area covers *
 
 ## Let’s build together
 
-I’d love a second pair of eyes on these projects.
+- **Developers** · Compare two layouts, pin the difference and share a redacted example of the Markdown report.
+- **Map readers** · [Review VAL-02](https://abdulbosit1215.github.io/#review-example). Which seasonal clue would you check next?
+- **Makers** · Weigh your reel before and after a print. How close was the slicer estimate?
 
-- **Developers** · [Resize a feedback pin](https://abdulbosit1215.github.io/#try-pin) and tell me if the displayed font size and the reported one differ in fixed mode.
-- **Map readers** · [Try a review decision](https://abdulbosit1215.github.io/#review-example). Which seasonal clue would you check next?
-- **Makers** · [Try the filament calculator](https://abdulbosit1215.github.io/#spool) and tell me how the estimate compares with your spool.
-
-[Share a result or introduce your own project on GitHub Discussions](https://github.com/Abdulbosit1215/abdulbosit1215.github.io/discussions/3). The conversation is public, so leave out private information.
+[Share a result or introduce your project on GitHub Discussions](https://github.com/Abdulbosit1215/abdulbosit1215.github.io/discussions/3). The conversation is public, so leave out private details.

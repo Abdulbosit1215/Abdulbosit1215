@@ -2,6 +2,10 @@
 
 [Back to the profile](https://github.com/Abdulbosit1215) · [Interactive portfolio](https://abdulbosit1215.github.io/) · [Build journal](https://abdulbosit1215.github.io/#journal) · [Try a feedback pin](https://abdulbosit1215.github.io/#try-pin)
 
+## Tools you can use
+
+[Compare two images](https://abdulbosit1215.github.io/#compare) on your own device, pin a change and download the annotated PNG. [Check a print](https://abdulbosit1215.github.io/#spool) with a scale reading, empty reel weight and adjustable reserve. [Download the sample data](https://abdulbosit1215.github.io/#downloads) or [open all tools](https://abdulbosit1215.github.io/#tools).
+
 ## [VibeStudio](https://github.com/Abdulbosit1215/VibeStudio)
 
 I built VibeStudio so I can point to a button or video frame and show my coding agent what to fix. When I pin a button, the agent gets a screenshot, CSS selector and styles over MCP.
@@ -69,7 +73,7 @@ Compare the satellite images yourself for [A · Sports complex](https://frontend
 <details>
 <summary>How well did the ranking work?</summary>
 
-An AI review of the [top 20 sites](https://github.com/Abdulbosit1215/cosmonova-construction-review/blob/main/audit/precision_at_k_cadastre.json) identified 14 as construction, ruled out one and left five uncertain. In a [separate check](https://github.com/Abdulbosit1215/cosmonova-construction-review/blob/main/outputs/summary_metrics.csv), the pipeline caught 7 of 10 known changes and correctly left all 10 unchanged points unflagged. Six more points were uncertain. These small samples tell us where to investigate further.
+An AI review of the cadastre-aware v3 queue’s [top 20 sites](https://github.com/Abdulbosit1215/cosmonova-construction-review/blob/main/audit/precision_at_k_cadastre.json) identified 14 as construction, ruled out one and left five uncertain. The [earlier spring ranking](https://github.com/Abdulbosit1215/cosmonova-construction-review/blob/main/audit/precision_at_k_spring.json) put 15 construction sites in its top 20. These are two different rankings. In a [separate check](https://github.com/Abdulbosit1215/cosmonova-construction-review/blob/main/outputs/summary_metrics.csv), the pipeline caught 7 of 10 known changes and correctly left all 10 unchanged points unflagged. Six more points were uncertain. These small samples tell us where to investigate further.
 
 [![Review queue by priority, with 597 sites in tier A, 577 in B and 811 in C.](./assets/card-review-queue.svg)](https://github.com/Abdulbosit1215/cosmonova-construction-review#results)
 

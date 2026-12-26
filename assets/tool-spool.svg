@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="340" viewBox="0 0 600 340">
+        <defs><clipPath id="frame"><rect width="600" height="340" rx="24"/></clipPath></defs>
+        <g clip-path="url(#frame)" font-family="Arial, sans-serif" font-weight="bold">
+        <rect width="600" height="340" fill="#10213c"/><g fill="none" stroke-width="20" transform="rotate(-90 150 120)">
+    <circle cx="150" cy="120" r="82" stroke="#83e0c7"/>
+    <circle cx="150" cy="120" r="82" stroke="#ffc17a" stroke-dasharray="499 516"/>
+    <circle cx="150" cy="120" r="82" stroke="#85bcff" stroke-dasharray="453 516"/></g>
+    <text x="150" y="131" text-anchor="middle" fill="white" font-size="36">250 g</text>
+    <text x="271" y="114" font-size="70" fill="#83e0c7">8 g</text>
+    <text x="273" y="167" font-size="38" fill="#d7e7ff">to spare</text>
+        <rect y="235" width="600" height="105" fill="#182e4b"/>
+        <text x="30" y="304" font-size="48" fill="white">Check a print</text>
+        <path d="M517 308l42-42m0 40v-40h-40" fill="none" stroke="#ffc17a" stroke-width="7"/></g></svg>
